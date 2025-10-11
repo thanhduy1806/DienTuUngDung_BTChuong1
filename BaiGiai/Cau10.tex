@@ -1,0 +1,199 @@
+\section{Câu 10}
+$$
+\textbf{Xét tầng 1:} \quad Q_1 (I_C = 0.9\,\text{mA},\, V_{CE} = 6\,\text{V})
+$$
+
+Giả sử:
+$$
+I_C = 0.9\,\text{mA} \quad \Rightarrow \quad I_B = \frac{I_C}{\beta + 1} = 5 \times 10^{-3}\,\text{mA}
+$$
+
+Ta có điều kiện thiết kế:
+$$
+R_E \gg \frac{R_B}{\beta + 1} \quad \Rightarrow \quad \text{chọn } R_E = \frac{R_B}{10(\beta + 1)}
+$$
+
+Chọn:
+$$
+R_E = 1\,\text{k}\Omega \quad \Rightarrow \quad R_B = 10.1\,\text{k}(\beta + 1) \approx 10\,\text{k}\Omega
+$$
+
+Phương trình vòng C–E:
+
+$$
+- V_{CC} + I_C R_C + V_{CE} + I_E R_E = 0
+$$
+
+Suy ra:
+$$
+R_C = \frac{V_{CC} - V_{CE} - I_E R_E}{I_C} = 3.98\,\text{k}\Omega
+$$
+
+---
+
+2) Phương trình vòng B–E:
+
+$$
+- V_{TH} + I_B R_{TH} + 0.7 + I_E R_E = 0
+$$
+
+Suy ra:
+$$
+V_{TH} = 1.76\,\text{V}
+$$
+
+---
+
+3) Từ cầu phân áp:
+$$
+V_{TH} = V_{CC} \frac{R_2}{R_1 + R_2} = 1.76
+$$
+
+Giải ra:
+$$
+R_1 = 50.8\,\text{k}\Omega, \quad R_2 = 12.4\,\text{k}\Omega
+$$
+
+4) Từ công thức điện trở tương đương:
+$$
+\frac{R_1 R_2}{R_1 + R_2} = R_{TH} = 10\,\text{k}\Omega
+$$
+
+\[
+\boxed{
+R_C = 3.98\,\text{k}\Omega, \quad
+R_E = 1\,\text{k}\Omega, \quad
+R_1 = 50.8\,\text{k}\Omega, \quad
+R_2 = 12.4\,\text{k}\Omega, \quad
+R_B = 10\,\text{k}\Omega
+}
+\]
+
+$$
+\textbf{Xét tầng 2:} \quad Q_2 (I_C = 2\,\text{mA},\, V_{CE} = 6\,\text{V})
+$$
+
+Chọn:
+$$
+R_{E2} = 1\,\text{k}\Omega, \quad R_{TH2} = 10\,\text{k}\Omega
+$$
+
+1)Phương trình vòng C–E:
+
+$$
+- V_{CC} + I_{C2} R_{C2} + V_{CE2} + I_{E2} R_{E2} = 0
+$$
+
+Suy ra:
+$$
+R_{C2} = 1\,\text{k}\Omega
+$$
+
+2)Phương trình vòng B–E:
+
+$$
+- V_{TH2} + I_{B2} R_{TH2} + 0.7 + I_{E2} R_{E2} = 0
+$$
+
+Suy ra:
+$$
+V_{TH2} = 2.92\,\text{V}
+$$
+
+3)Từ cầu phân áp:
+
+$$
+V_{TH2} = V_{CC} \frac{R_2}{R_1 + R_2} = 2.92
+$$
+
+Giải ra:
+$$
+R_1 = 13.27\,\text{k}\Omega, \quad R_2 = 6.37\,\text{k}\Omega
+$$
+
+\[
+\boxed{
+R_{C2} = 1\,\text{k}\Omega, \quad
+R_{E2} = 1\,\text{k}\Omega, \quad
+R_{TH2} = 10\,\text{k}\Omega, \quad
+R_1 = 13.27\,\text{k}\Omega, \quad
+R_2 = 6.37\,\text{k}\Omega
+}
+\]
+
+b/ 
+\[
+g_{m1} = \frac{I_{C1} (\text{mA})}{V_T (\text{mV})} = 0.02
+\]
+
+\[
+r_{\pi1} = \frac{\beta}{g_{m1}} = \frac{100}{0.02} = 5\,\text{k}\Omega
+\]
+
+\[
+g_{m2} = \frac{I_{C2}}{V_T} = 0.08
+\]
+
+\[
+r_{\pi2} = \frac{\beta}{g_{m2}} = 1.25\,\text{k}\Omega
+\]
+
+Tầng 1:
+
+\[
+R_{in1} = R_{TH1} \parallel r_{\pi1} = \frac{10k \times 10k}{10k + 10k} = 3.3\,\text{k}\Omega
+\]
+
+\[
+R_{out1} = R_{C1} = 3.38\,\text{k}\Omega
+\]
+
+\[
+A_{vo1} = -g_{m1} R_{C1} = -79.6
+\]
+
+Tầng 2:
+
+\[
+R_{in2} = R_{TH2} \parallel r_{\pi2} = 1.1\,\text{k}\Omega
+\]
+
+\[
+R_{out2} = R_{C2} = 1\,\text{k}\Omega
+\]
+
+\[
+A_{vo2} = -g_{m2} R_{C2} = -80
+\]
+
+\[
+A_{vo} = A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2}}{R_{in2} + R_{out1}} = 137.3
+\]
+
+\[
+A_{v} = A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2} \parallel R_{out1}}{R_{in2} + R_{out1}} = 689.4
+\]
+
+\[
+G_v = A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 22
+\]
+
+Xét biên độ ngõ vào tầng 2
+
+Để ngõ ra nằm trong miền tuyến tính, chọn $v_{in}~ \text{tầng 2} \approx 10\,\text{mV}$.
+
+\[
+v_{ngõ\,ra} = 10\,\text{mV} \times 80 = 0.8\,\text{V} \quad (\text{thoả})
+\]
+
+Ngõ ra của $Q_1$ có biên độ:
+
+\[
+v_{o1} = \frac{10\,\text{mV} \cdot (R_{in2} + R_{out1})}{A_{vT} \cdot R_{in2}} = -0.5\,\text{mV}
+\]
+
+Biên độ của $v_{sig}$:
+
+\[
+v_{sig} = -0.5 \cdot \frac{R_{in1} \parallel R_{in2}}{R_{sig}} = -0.6 \times 10^{-3}\,\text{mV}
+\]
