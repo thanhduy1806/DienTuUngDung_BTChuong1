@@ -1,2 +1,60 @@
 \section{CÂU 8}
 
+Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $\mathrm{R_{in}}$ = 400K$\Omega$ và $\mathrm{V_{DD}}$ = 5V. $M_1$, $M_2$ có $K_{n1}$ = 200 $\mu A/V^2$, $V_{TN1}$ = 0.6V, $K_{p2}$ = 1 $mA/V^2$, $V_{TP2}$ = -0.6V và $V_{A1}=V_{A2}=\infty$. Giả sử các tụ có giá trị rất lớn.\\
+a.	Thiết kế mạch để M1 có Q1(IDS1=0.2mA; VDS1=2V); M2 có Q2($I_{DS2}$=0.5mA; $V_{SD2}$=3V) và điện áp DC trên RS1 là 0.6V.\\
+Đặt $vs = 2sin(\omega t)$ (mV) vào mạch. Ngõ ra nối với tải $\mathrm{R_L}$=1k$\Omega$.\\
+b.	Tìm Av, Gv, Ri, Ro của mạch.\\
+c.	Vẽ ngõ ra $v_o$.\\
+d.	Lựa chọn các tụ $C_C$, $C_{S_2}$ để mạch có $f_L$=100Hz.\\
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/De_C8.png}
+\end{figure}
+
+a.	Giả sử $M_1$, $M_2$ ở chế độ bão hòa\\
+Xét $M_1$: \\
+$$V_{S_1} = 0.6 = I_{DS_1} R_{S1} \rightarrow \fbox{$R_{S1}=3k\Omega$}$$
+
+\begin{align*}
+&V_{DD} = I_{DS1}R_{D1} + V_{DS1} + V_{S1} \\
+&\leftrightarrow 5 = 0.2R_{D1} + 2 + 0.6 \\
+&\rightarrow \fbox{$R_{D1} = 12\,\text{k}\Omega$}
+\end{align*}
+
+\begin{align*}
+&I_{DS1} = \dfrac{1}{2}K_n(V_{GS1} - V_{TN1})^2 \\
+&\leftrightarrow 0.2 = \dfrac{1}{2} \cdot 0.2 \cdot (V_{GS1} - 0.6)^2 \\
+&\rightarrow V_{GS1} = 2\,\text{V} \text{ (Loại nghiệm âm)}\\
+&\rightarrow V_{G1} = V_{GS1} + V_{S1} = 2 + 0.6 = 2.6\,\text{V}
+\end{align*}
+
+Ta có: $\vcenter{
+\hbox{$
+\left\{
+\begin{aligned}
+	&V_{DD}\dfrac{R_2}{R_1 + R_2} = V_{G1} \\
+	&R_1 \parallel R_2 = R_{in} = 400k\Omega
+\end{aligned}
+\right.
+\Rightarrow
+\left\{
+\begin{aligned}
+	&R_1 = 769.23k\Omega \\
+	&R_2 = 833.33k\Omega
+\end{aligned}
+\right.
+$}
+}$\\
+
+Xét $M_2$: \\
+$$V_{G2} = V_{DD} - V_{R_{D1}} = 5 - 0.2 \cdot 12 = 2.6\,\text{V}$$
+
+\begin{align*}
+&I_{DS2} = \dfrac{1}{2}K_p(V_{SG2} - |V_{TN2}|)^2\\
+&\leftrightarrow 0.5 = \dfrac{1}{2} \cdot 1 \cdot (V_{SG2} + 0.6)^2 \\
+&\rightarrow V_{SG2} = 1.6\,\text{V} \text{ (Loại nghiệm âm)}\\
+&\rightarrow V_{S2} = V_{SG2} + V_{G2} = 1.6 + 2.6 = 4.2\,\text{V}
+\end{align*}
+
+%$V_{R_{S2}} = V_{DD} - V_{S2} = 5 - 4.2 = 0.8\,\text{V}$

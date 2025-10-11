@@ -1,7 +1,23 @@
 \documentclass[12pt, a4paper]{article}
 \usepackage[utf8]{vietnam}
 \usepackage{amsmath,amsfonts,amssymb}   %% AMS mathematics macros
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[top=2.5cm, bottom=2.5cm, left=3.5cm, right=2cm]{geometry}
+\usepackage{setspace}
+
+\setlength{\parindent}{0pt} % bỏ thụt đầu dòng
+\makeatletter
+\g@addto@macro\normalsize{
+  \setlength{\abovedisplayskip}{1pt}
+  \setlength{\belowdisplayskip}{1pt}
+  \setlength{\abovedisplayshortskip}{1pt}
+  \setlength{\belowdisplayshortskip}{1pt}
+  \setlength{\jot}{1pt}
+}
+\makeatother
+\setstretch{1.5}
 
 %% Title Information.
 
