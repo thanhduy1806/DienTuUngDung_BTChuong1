@@ -1,1 +1,92 @@
 \section{CÂU 9}
+Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $V_{CC}$=9V. BJT Q1 và Q2 có hệ số $\beta$ = 100 . Các hệ số $V_A$ = $\infty$.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.6]{image/De_C9.png}
+\end{figure}
+
+a. Thiết kế mạch để có $Q_1$ (0.5\,mA; 3\,V); $Q_2$ (2\,mA; 6\,V).\\  
+Đặt nguồn $v_s = V_m \sin(\omega t)$ có nội trở $R_s = 100\,\text{k}\Omega$ vào mạch. Ngõ ra nối với tải $\mathrm{R_L} = 1\,\text{k}\Omega$.  
+
+b. Tính $A_{v_o}$, $A_v$, $G_v$, $R_i$, $R_o$ của mạch.\\
+c. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng.\\
+d. Thiết kế mắc thêm tụ C để cải thiện độ lợi của mạch. Tính lại $G_v$, $R_i$, $R_o$ của mạch.
+
+\begin{center}
+\textbf{Bài giải}
+\end{center}
+
+a. $V_{CC} = V_{CE2} + I_{C2}R_{E2}
+~~~\leftrightarrow~~~ 9 = 6 + 2 \cdot R_{E2}
+~~~\rightarrow~~~ \fbox{$R_{E2} = 1.5\,\text{k}\Omega$}$
+
+$V_{C1} = V_{B2} = I_{C2}R_{E2} + V_{BE2} = 2 \cdot 1.5 + 0.7= 3.7\,\text{V}$
+
+Có: 
+\[
+V_{CC} = (I_{C1} - I_{B2})R_{C1} + V_{C1} 
+~~~\leftrightarrow~~~
+9 = \left(0.5 - \dfrac{2}{100}\right) R_{C1} + 3.7 
+~~~\rightarrow~~~
+\fbox{$R_{C1} = 11.04\,\text{k}\Omega$}
+\]
+
+
+$V_{CC} = (I_{C1} - I_{B2})R_{C1} + V_{CE1} + I_{C1}R_{E1}
+~~~\rightarrow~~~ \fbox{$R_{C1} = 1.4\,\text{k}\Omega$}$
+
+$\rightarrow R_{B1} = 0.1(\beta + 1)R_{E1} = 14\,\text{k}\Omega$\\
+
+Có: $\vcenter{
+\hbox{$
+\left\{
+\begin{aligned}
+	&V_{CC} \cdot\dfrac{R_2}{R_1 + R_2} = I_{B1}R_{th} + 0.7 + I_{C1}R_{E1} \\
+	&R_1 \parallel R_2 = R_{th} = 14\,\text{k}\Omega
+\end{aligned}
+\right.
+\Rightarrow
+\left\{
+\begin{aligned}
+	&\boxed{R_1 = 85.71\,\text{k}\Omega} \\
+	&\boxed{R_2 = 16.73\,\text{k}\Omega}
+\end{aligned}
+\right.
+$}
+}$\\
+
+%Chèn hình tín hiệu nhỏ
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+$r_{\pi 1} = \dfrac{V_T}{I_{B1}} = \dfrac{0.025}{0.5/100} = 5\text{k}\Omega$\\ \\
+$r_{\pi 2} = \dfrac{V_T}{I_{B2}} = \dfrac{0.025}{2/100} = 1.25\text{k}\Omega$
+
+\begin{align*}
+A_{vo_1} &= \frac{v_{o_1}}{v_i} = \frac{v_{o_1}}{i_{b_1}} \cdot \frac{i_{b_1}}{v_i} \\
+         &= -\beta \cdot 
+            \left\{ 
+              \left[ 
+                R_{C1} \parallel \left( r_{\pi2} + (\beta + 1) R_{E2} \right) 
+              \right] 
+            \right\}
+            \cdot \frac{1}{r_{\pi 1} + (\beta + 1) R_{E1}} \\
+         &= -7.03
+\end{align*}
+
+\begin{align*}
+A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2}}{v_{o_1}} \\
+         &= \dfrac{(\beta + 1)(R_{E2})}{r_{\pi 2} + (\beta + 1) R_{E2}} \\
+         &= 0.99
+\end{align*}
+
+\boxed{A_{v_o} = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_{in2}}{R_{in2} + R_{out1}} = -6.49}
+(với $R_{in2} = r_{\pi 2} + (\beta + 1) R_{E2}$ và $R_{out1} = R_{C1}$)\\
+
+\boxed{A_v = A_{v_o} \cdot \dfrac{R_L}{R_L + R_{out2}} = -6.41}
+(với $R_{out2} = R_{E2} \parallel \dfrac{r_{\pi 2}}{\beta +1}$)\\ 
+
+\boxed{G_v = A_v \cdot \dfrac{R_{in1}}{R_{in1} + R_s} = -0.7}
+với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) = 12.79\,\text{k}\Omega}\\
+\boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}
+
+c.
