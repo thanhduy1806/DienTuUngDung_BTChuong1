@@ -3,18 +3,22 @@
 Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $\mathrm{R_{in}}$ = 400K$\Omega$ và $\mathrm{V_{DD}}$ = 5V. $M_1$, $M_2$ có $K_{n1}$ = 200 $\mu A/V^2$, $V_{TN1}$ = 0.6V, $K_{p2}$ = 1 $mA/V^2$, $V_{TP2}$ = -0.6V và $V_{A1}=V_{A2}=\infty$. Giả sử các tụ có giá trị rất lớn.\\
 a.	Thiết kế mạch để M1 có Q1(IDS1=0.2mA; VDS1=2V); M2 có Q2($I_{DS2}$=0.5mA; $V_{SD2}$=3V) và điện áp DC trên RS1 là 0.6V.\\
 Đặt $vs = 2sin(\omega t)$ (mV) vào mạch. Ngõ ra nối với tải $\mathrm{R_L}$=1k$\Omega$.\\
-b.	Tìm Av, Gv, Ri, Ro của mạch.\\
+b.	Tìm $A_v$, $G_v$, $R_i$, $R_o$ của mạch.\\
 c.	Vẽ ngõ ra $v_o$.\\
 d.	Lựa chọn các tụ $C_C$, $C_{S_2}$ để mạch có $f_L$=100Hz.\\
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[scale=0.4]{image/De_C8.png}
+	\includegraphics[scale=0.55]{image/De_C8.png}
 \end{figure}
+
+\begin{center}
+\textbf{Bài giải}
+\end{center}
 
 a.	Giả sử $M_1$, $M_2$ ở chế độ bão hòa\\
 Xét $M_1$: \\
-$$V_{S_1} = 0.6 = I_{DS_1} R_{S1} \rightarrow \fbox{$R_{S1}=3k\Omega$}$$
+$V_{S_1} = 0.6 = I_{DS_1} R_{S1} \rightarrow \fbox{$R_{S1}=3\,\text{k}\Omega$}$
 
 \begin{align*}
 &V_{DD} = I_{DS1}R_{D1} + V_{DS1} + V_{S1} \\
@@ -34,21 +38,21 @@ Ta có: $\vcenter{
 \left\{
 \begin{aligned}
 	&V_{DD}\dfrac{R_2}{R_1 + R_2} = V_{G1} \\
-	&R_1 \parallel R_2 = R_{in} = 400k\Omega
+	&R_1 \parallel R_2 = R_{in} = 400\,\text{k}\Omega
 \end{aligned}
 \right.
 \Rightarrow
 \left\{
 \begin{aligned}
-	&R_1 = 769.23k\Omega \\
-	&R_2 = 833.33k\Omega
+	&R_1 = 769.23\,\text{k}\Omega \\
+	&R_2 = 833.33\,\text{k}\Omega
 \end{aligned}
 \right.
 $}
 }$\\
 
 Xét $M_2$: \\
-$$V_{G2} = V_{DD} - V_{R_{D1}} = 5 - 0.2 \cdot 12 = 2.6\,\text{V}$$
+$V_{G2} = V_{DD} - V_{R_{D1}} = 5 - 0.2 \cdot 12 = 2.6\,\text{V}$
 
 \begin{align*}
 &I_{DS2} = \dfrac{1}{2}K_p(V_{SG2} - |V_{TN2}|)^2\\
@@ -57,4 +61,28 @@ $$V_{G2} = V_{DD} - V_{R_{D1}} = 5 - 0.2 \cdot 12 = 2.6\,\text{V}$$
 &\rightarrow V_{S2} = V_{SG2} + V_{G2} = 1.6 + 2.6 = 4.2\,\text{V}
 \end{align*}
 
-%$V_{R_{S2}} = V_{DD} - V_{S2} = 5 - 4.2 = 0.8\,\text{V}$
+$
+V_{R_{S2}} = V_{DD} - V_{S2} = 5 - 4.2 = 0.8\,\text{V} 
+\;\rightarrow\;
+\boxed{R_{S2} = \dfrac{V_{R_{S2}}}{I_{DS2}} = \dfrac{0.8}{0.5} = 1.6\,\text{k}\Omega}
+$
+
+
+\begin{align*}
+&V_{DD} = V_{SD2} + V_{R_{S2}} + I_{DS2}R_{D2} \\
+&\leftrightarrow 5 = 3 + 0.8 + 0.5R_{D2} \\
+&\rightarrow \fbox{$R_{D2} = 2.4\,\text{k}\Omega$}
+\end{align*}
+
+b. Xét $M_1$: \\
+$g_{m1} = K_n(V_{GS1} - V_{TN1}) = 0.2 \cdot (2 - 0.6) = 0.28~mA/V$\\
+Có: $A_{vo_1} = \dfrac{vo_1}{v_{i}} = -g_{m1}R_{D1} = -3.36$\\
+Xét $M_2$: \\
+$g_{m2} = K_p(V_{SG2} - |V_{TP2}|) = 1 \cdot (1.6 - 0.6) = 1~mA/V$\\
+Có: $A_{vo_2} = -g_{m2}R_{D2} = -2.4$\\
+\boxed{A_v = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_L}{R_{D2} + R_L} = 2.37}\\
+
+Có: $G_v = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_L}{R_{D2} + R_L} \cdot \dfrac{R_i}{R_i + R_s} $\\
+Do $R_s = 0 \rightarrow \boxed{A_v = G_v = 2.37}$\\
+\boxed{R_i = 400\,\text{k}\Omega}\\
+\boxed{R_o = R_{D2} = 2.4\,\text{k}\Omega}\\
