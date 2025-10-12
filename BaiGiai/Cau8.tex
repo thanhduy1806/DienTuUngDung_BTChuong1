@@ -19,13 +19,11 @@ d.	Lựa chọn các tụ $C_C$, $C_{S_2}$ để mạch có $f_L$=100Hz.
 a.	Giả sử $M_1$, $M_2$ ở chế độ bão hòa\\
 Xét $M_1$: \\
 $V_{S_1} = 0.6 = I_{DS_1} R_{S1} \rightarrow \fbox{$R_{S1}=3\,\text{k}\Omega$}$
-
 \begin{align*}
 &V_{DD} = I_{DS1}R_{D1} + V_{DS1} + V_{S1} \\
 &\leftrightarrow 5 = 0.2R_{D1} + 2 + 0.6 \\
 &\rightarrow \fbox{$R_{D1} = 12\,\text{k}\Omega$}
 \end{align*}
-
 \begin{align*}
 &I_{DS1} = \dfrac{1}{2}K_n(V_{GS1} - V_{TN1})^2 \\
 &\leftrightarrow 0.2 = \dfrac{1}{2} \cdot 0.2 \cdot (V_{GS1} - 0.6)^2 \\
@@ -53,7 +51,6 @@ $}
 
 Xét $M_2$: \\
 $V_{G2} = V_{DD} - V_{R_{D1}} = 5 - 0.2 \cdot 12 = 2.6\,\text{V}$
-
 \begin{align*}
 &I_{DS2} = \dfrac{1}{2}K_p(V_{SG2} - |V_{TN2}|)^2\\
 &\leftrightarrow 0.5 = \dfrac{1}{2} \cdot 1 \cdot (V_{SG2} + 0.6)^2 \\
@@ -66,13 +63,17 @@ V_{R_{S2}} = V_{DD} - V_{S2} = 5 - 4.2 = 0.8\,\text{V}
 \;\rightarrow\;
 \boxed{R_{S2} = \dfrac{V_{R_{S2}}}{I_{DS2}} = \dfrac{0.8}{0.5} = 1.6\,\text{k}\Omega}
 $
-
-
 \begin{align*}
 &V_{DD} = V_{SD2} + V_{R_{S2}} + I_{DS2}R_{D2} \\
 &\leftrightarrow 5 = 3 + 0.8 + 0.5R_{D2} \\
 &\rightarrow \fbox{$R_{D2} = 2.4\,\text{k}\Omega$}
 \end{align*}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/Diem_Q_C8.png}
+\end{figure}
+\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 thỏa yêu cầu đề bài.
 
 b. Xét $M_1$: \\
 $g_{m1} = K_n(V_{GS1} - V_{TN1}) = 0.2 \cdot (2 - 0.6) = 0.28~mA/V$\\
@@ -82,7 +83,39 @@ $g_{m2} = K_p(V_{SG2} - |V_{TP2}|) = 1 \cdot (1.6 - 0.6) = 1~mA/V$\\
 Có: $A_{vo_2} = -g_{m2}R_{D2} = -2.4$\\
 \boxed{A_v = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_L}{R_{D2} + R_L} = 2.37}\\
 
-Có: $G_v = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_L}{R_{D2} + R_L} \cdot \dfrac{R_i}{R_i + R_s} $\\
+Có: $G_v = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_L}{R_{D2} + R_L} \cdot \dfrac{R_i}{R_i + R_s} $\\\\
 Do $R_s = 0 \rightarrow \boxed{A_v = G_v = 2.37}$\\
 \boxed{R_i = 400\,\text{k}\Omega}\\
 \boxed{R_o = R_{D2} = 2.4\,\text{k}\Omega}\\
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C8b.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=2.39$ đúng với $G_v=2.37$ tính được.
+
+c. Có: $v_s = 2sin(\omega t) \text{ mV} \rightarrow v_o = 4.74sin(\omega t) \text{ mV}$
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.9]{image/vo_C8c.png}
+\end{figure}
+\textbf{Nhận xét:} $v_o$ xấp xỉ với $v_o$ tính được.
+
+d. Tần số cắt thấp gây bởi tụ $C_C$: $f_{C_C} = \dfrac{1}{2 \pi C_C R_i} =100 \text{ Hz} \rightarrow$
+\boxed{C_C = \dfrac{1}{2 \pi \cdot 100 \cdot 400k} = 4nF}\\
+
+Tần số cắt thấp gây bởi tụ $C_{s1}$: $f_{C_{s1}} = \dfrac{1}{2 \pi C_{s1} (R_{s1} \parallel \dfrac{1}{g_{m1}})} = 100 \text{ Hz} \rightarrow$
+\boxed{C_{s1} = 976nF}\\
+
+Tần số cắt thấp gây bởi tụ $C_{s2}$: $f_{C_{s2}} = \dfrac{1}{2 \pi C_{s2} (R_{s2} \parallel \dfrac{1}{g_{m2}})} = 100 \text{ Hz} \rightarrow$
+\boxed{C_{s1} = 2.58uF}\\
+
+Tần số cắt thấp gây bởi tụ $C_{d2}$: $f_{C_{d2}} = \dfrac{1}{2 \pi C_{d2} (R_{d2} \parallel R_L)} = 100 \text{ Hz} \rightarrow$
+\boxed{C_{s1} = 2.25uF}\\
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/fL_C8.png}
+\end{figure}
+\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
