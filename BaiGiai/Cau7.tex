@@ -34,4 +34,33 @@ $2V_{CC} = I_{C2} \cdot R_{C2} + V_{5mA} + V_{CE2} ~\rightarrow~$ \boxed{V_{CE2}
 
 Vậy điểm làm việc \boxed{Q1(0.1mA; 3.7V)} \boxed{Q2(5mA; 2.9V)}\\
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/Diem_Q_C7.png}
+\end{figure}
+\textbf{Nhận xét:} Q1 và Q2 mô phỏng đo được xấp xỉ với giá trị tính được.
+
 b.
+\begin{align*}
+&g_{m1} = \dfrac{I_{C1}}{V_T} = \dfrac{0.1\,\text{mA}}{25\,\text{mV}} = 4\,\text{mA/V}\\
+&g_{m2} = \dfrac{I_{C2}}{V_T} = \dfrac{5\,\text{mA}}{25\,\text{mV}} = 0.2\,\text{A/V}\\
+&A_{v0} = \dfrac{v_o}{v_i} = \dfrac{v_o}{v_x} \cdot \dfrac{v_x}{v_i} \approx 1\\
+&R_{in} \approx R_1 \parallel R_2 = 0.5\,\text{M}\Omega\\
+&R_{out} = \dfrac{1}{g_{m2}} = 5\,\text{ }\Omega\\
+&A_v = A_{vo} \cdot \dfrac{R_L}{R_L + R_o} = 0.995\\
+&G_v = A_{v} \cdot \dfrac{R_i}{R_i + R_s} = 0.83\\
+\end{align*}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C7b.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=0.82$ đúng với $G_v=0.83$ tính được.
+
+d. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Vm_C7c.png}
+\end{figure}
+\textbf{Nhận xét:} Theo kết quả mô phỏng, $v_o$ bị xén khi $V_m \approx 2.5\,\text{V}$.
+Vì thế cần chọn $V_m \le 2.5\,\text{V}$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng.
