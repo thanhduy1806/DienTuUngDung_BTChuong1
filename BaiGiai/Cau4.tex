@@ -1,95 +1,88 @@
 \section{CÂU 4}
-Cho mạch khuếch đại tín hiệu như hình vẽ. Giả sử các tụ có giá trị rất lớn. BJT có $\beta$ = 100 và $V_A$ = $\infty$.\\
-a) Tìm điểm hoạt động Q của BJT.\\
-Đặt $\mathrm{v_s}$ = $V_msin(\omega t$) vào mạch. Ngõ ra nối với tải $\mathrm{R_L}$=1k$\Omega$.\\
-b) Tìm $\mathrm{A_{V_0}}$, Gv, Ri, Ro của mạch.\\
-c) Bỏ tụ $\mathrm{C_B}$ ra khỏi mạch. Lập lại câu a và b. Từ đó, nêu vai trò của tụ $\mathrm{C_B}$.\\
+Cho mạch khuếch đại tín hiệu như hình vẽ. Giả sử các tụ có giá trị rất lớn. BJT có $\beta = 100$ và $V_A = \infty$.
 
-a/ \\
-Xét phân cực DC: \\
-Giả sử đang hoạt động ở chế độ khuếch đại, $I_C = \beta I_B$ \\
+a) Tìm điểm hoạt động Q của BJT.  
+Đặt $\mathrm{v_s} = V_m\sin(\omega t)$ vào mạch. Ngõ ra nối với tải $\mathrm{R_L} = 1\,\text{k}\Omega$.  
+b) Tìm $A_{V_0}$, Gv, Ri, Ro của mạch.  
+c) Bỏ tụ $\mathrm{C_B}$ ra khỏi mạch. Lập lại câu a và b. Từ đó, nêu vai trò của tụ $\mathrm{C_B}$.
+
+\textbf{a) Xét phân cực DC:}  
+Giả sử đang hoạt động ở chế độ khuếch đại, $I_C = \beta I_B$.  
 KVL: $-4.5 + 20k\times I_B + 0.7 + 2\times I_E = 0$
-$$\Leftrightarrow -4.5 + 20k\times I_B + 0.7 + 2\times \beta I_B = 0$$
-$$\Leftrightarrow I_B = 0.0017mA $$
-$$\Rightarrow I_C = 1.7mA $$
-KVL: $-9 + V_{CE} + I_E\times 2k = 0$ \\
-$\Rightarrow  V_{CE} = 5.566 > V_{CE SAT} \Rightarrow$ ở chế độ khuếch đại
-$$Q(I_C, V_{CE}) = (1.7mA,5.566V)$$
 
-$$V_T = 25mV$$
-$$
-g_m=\frac{I_C}{V_T}=0.068 
-$$
+\begin{align*}
+-4.5 + 20k\times I_B + 0.7 + 2\times \beta I_B &= 0 \\
+I_B &= 0.0017\,\text{mA} \\
+I_C &= 1.7\,\text{mA}
+\end{align*}
 
-$$
-r_{\pi}=\frac{I_C}{V_T}=0.068~\Omega 
-$$
+KVL: $-9 + V_{CE} + I_E\times 2k = 0$
 
-$$
-R_{in} = \frac{v_i}{i_i} \Big|_{v_o = 0}
-= (10~\text{k} \parallel r_{\pi}) \parallel (10~\text{k} \parallel 2~\text{k})
-= 2.95~\text{k}\Omega
-$$
+\begin{align*}
+V_{CE} &= 5.566 > V_{CE\,SAT} \Rightarrow \text{ở chế độ khuếch đại} \\
+Q(I_C, V_{CE}) &= (1.7\,\text{mA},\,5.566\,\text{V})
+\end{align*}
 
-$$
-R_{out} = \frac{v_o}{i_o} \Big|_{i_i = 0} = 1.67~\text{k}\Omega
-$$
+$V_T = 25\,\text{mV}$
 
-$$
-\begin{aligned}
-V_{in} &= V_{AB} \\[6pt]
-I_A \cdot 10k &= i_b \cdot r_\pi \Rightarrow I_A = \frac{i_b \cdot r_\pi}{10k} \\[6pt]
-V_{out} &= 1.67k \cdot (I_A + i_b + i_c) \\[6pt]
-V_{out} &= 1.67k \cdot \left( \frac{i_b \cdot r_\pi}{10k} + i_b + \beta i_b \right) \\[6pt]
-V_{out} &= 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) i_b \\[6pt]
-V_{out} &= 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right)
-          \frac{V_{in}}{r_\pi} \\[8pt]
-A_{vo} &= \frac{V_{out}}{V_{in}}
-       = 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) \frac{1}{r_\pi} \\[8pt]
-A_v &= A_{vo} \cdot \frac{R_L}{R_L + R_{out}} \\[8pt]
+\begin{align*}
+g_m &= \frac{I_C}{V_T} = 0.068 \\
+r_{\pi} &= \frac{I_C}{V_T} = 0.068~\Omega
+\end{align*}
+
+\textbf{b) Xét mạch tín hiệu nhỏ:}
+
+\begin{align*}
+R_{in} &= \frac{v_i}{i_i} \Big|_{v_o = 0} \\
+&= (10~\text{k} \parallel r_{\pi}) \parallel (10~\text{k} \parallel 2~\text{k}) \\
+&= 2.95~\text{k}\Omega
+\end{align*}
+
+\begin{align*}
+R_{out} &= \frac{v_o}{i_o} \Big|_{i_i = 0} = 1.67~\text{k}\Omega
+\end{align*}
+
+$V_{in} = V_{AB}$
+
+\begin{align*}
+I_A \cdot 10k &= i_b \cdot r_\pi \Rightarrow I_A = \frac{i_b \cdot r_\pi}{10k} \\
+V_{out} &= 1.67k \cdot (I_A + i_b + i_c) \\
+&= 1.67k \cdot \left( \frac{i_b \cdot r_\pi}{10k} + i_b + \beta i_b \right) \\
+&= 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) i_b \\
+&= 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) \frac{V_{in}}{r_\pi}
+\end{align*}
+
+\begin{align*}
+A_{vo} &= \frac{V_{out}}{V_{in}} = 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) \frac{1}{r_\pi} \\
+A_v &= A_{vo} \cdot \frac{R_L}{R_L + R_{out}} \\
 G_v &= A_v \cdot \frac{R_L}{R_L + R_{out}} \cdot \frac{R_{in}}{R_S + R_{in}}
-\end{aligned}
-$$
-\\
-b/
+\end{align*}
 
-$$
-\text{KVL: }10k\times I_B + V_{BE} = 0 
-$$
+\textbf{c) Khi bỏ tụ $C_B$:}
 
-$$
-\Leftrightarrow I_B = -0.07mA
-$$
+\begin{align*}
+R_{in} &= \frac{V_i}{i_i}\Big|_{v_o = 0} \\
+&= (R_B \parallel R_{TH}) \parallel \left( r_\pi + R_E(\beta + 1) \right) \\
+&= 18.2~k\Omega
+\end{align*}
 
-$$
-I_C = \beta I_B = -7.07mA
-$$
+\begin{align*}
+R_{out} &= \frac{V_o}{i_o}\Big|_{i_i = 0} \\
+&= \frac{r_\pi}{\beta + 1} \parallel R_E \\
+&= 14.45~\Omega
+\end{align*}
 
-$$
-\text{KVL: } -4.5 + 10k\times I_1 + 10k\times I_B + 0.7 + 2k\times I_3 = 0 (1)
-$$
+\begin{align*}
+A_{vo} &= \frac{R_E(\beta + 1)}{R_E(\beta + 1) + r_\pi} \\
+&= 0.992
+\end{align*}
 
-$$
-\Leftrightarrow -4.5 + 10k\times (I_B+ I_2) + 10k\times I_B + 0.7 + 2k\times (I_E+I_2) = 0
-$$
+\begin{align*}
+A_v &= A_{vo} \cdot \frac{R_L}{R_{out} + R_L} \\
+&= 0.98
+\end{align*}
 
-$$
-\Leftrightarrow I_2 = 1.948mA
-$$
-
-$$
-\Rightarrow I_3 = I_E+I_2 = -5.122
-$$
-
-$$
-\text{KVL: } -9 + V_{CE} + 2k\times I_3 = 0
-$$
-
-$$
-\Rightarrow V_{CE} = 19.244
-$$
-
-Ta có điểm Q(-7.07mA,19.244V), điểm hoạt động không phù hợp với chế độ khuếch đại. \\
-\textbf{Nhận xét:} \\ 
-- Ta thấy khi không mắc tụ CB, khi đặt 2 nguồn DC vào, ở phía nguồn 4.5V dòng điện có xu hướng đi theo đường nối tắt đến cực E, từ công thức chia áp có điện áp trên cực E là 0.75V lúc đó nó càng làm cho áp trên B không thể lớn hơn điện áp trên E nên không thể phân cực thuận cho BE, lúc này BJT ở miền cut-off.
-- Khi có tụ điện, tụ có vai trò ngăn việc phân cực ngược DC và hồi tiếp AC để ổn định tính hiệu ở miền khuếch đại.
+\begin{align*}
+G_v &= A_v \cdot \frac{R_{sig}}{R_{sig} + R_{in}} \\
+&= 0.63
+\end{align*}
