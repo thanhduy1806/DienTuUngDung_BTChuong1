@@ -1,1 +1,37 @@
 \section{CÂU 7}
+Cho mạch khuếch đại tín hiệu như hình vẽ. BJT Q1 có hệ số $\beta _1$ = 50 và Q2 có hệ số
+$\beta _2$ = 100 . Các hệ số $V_A = \infty$.\\
+a. Tìm điểm hoạt động Q1 và Q2 của BJT.\\
+Đặt nguồn $v_s = V_m \sin(\omega t)$ có nội trở $R_s = 100\,\text{k}\Omega$ vào mạch. Ngõ ra nối với tải $\mathrm{R_L} = 1\,\text{k}\Omega$.  
+
+b. Tính $A_{v_o}$, $A_v$, $G_v$, $R_i$, $R_o$ của mạch. Biết nguồn dòng có điện trở nội $10\,\text{k}\Omega$.\\
+c. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/De_C7.png}
+\end{figure}
+
+\begin{center}
+\textbf{Bài giải}
+\end{center}
+
+a. $V_{th} = V_{CC} \cdot \dfrac{R_2}{R_1 + R_2} = 3\,\text{V}$\\
+$R_{th} = R_1 \parallel R_2 = 0.5\,\text{M}\Omega$\\
+Ta có: \boxed{I_{C2} = I_{E2} = 5\,\text{mA}} $~\rightarrow~ I_{B2} = \dfrac{I_{C2}}{\beta_2} = 50\,\mu \text{A}$\\
+
+\boxed{I_{C1} = I_{E1} = I_{B2} + I_{50 \mu A} = 0.1\,\text{mA}} $~\rightarrow~ I_{B1} = \dfrac{I_{C1}}{\beta_1} = 2\,\mu \text{A}$\\
+\begin{align*}
+V_{th} = I_{B1} R_{th} + V_{BE_{on1}} + V_{50 \mu A} + V_{EE} 
+        &~\leftrightarrow~ 3 = 2 \cdot 0.5 + 0.7 + V_{50 \mu A} + (-6) \\
+        &~\rightarrow~ V_{50 \mu A} = 7.3\,\text{V}
+\end{align*}
+
+Ta có: $2V_{CC} = I_{C1} \cdot R_{C1} + V_{50 \mu A} + V_{CE1} ~\rightarrow~$ \boxed{V_{CE1} = 3.7\,\text{V}}
+
+Có: $V_{50 \mu A} = 0.7 + V_{5mA} ~\rightarrow~ V_{5mA} = 6.6\,\text{V}$\\
+$2V_{CC} = I_{C2} \cdot R_{C2} + V_{5mA} + V_{CE2} ~\rightarrow~$ \boxed{V_{CE2} = 2.9\,\text{V}}
+
+Vậy điểm làm việc \boxed{Q1(0.1mA; 3.7V)} \boxed{Q2(5mA; 2.9V)}\\
+
+b.

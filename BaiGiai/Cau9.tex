@@ -86,7 +86,64 @@ A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2
 (với $R_{out2} = R_{E2} \parallel \dfrac{r_{\pi 2}}{\beta +1}$)\\ 
 
 \boxed{G_v = A_v \cdot \dfrac{R_{in1}}{R_{in1} + R_s} = -0.7}
-với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) = 12.79\,\text{k}\Omega}\\
-\boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}
+với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) = 12.79\,\text{k}\Omega}\\\\
+\boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}\\
 
-c.
+c. Xét Q1: 
+\begin{align}
+&v_{be1} = \dfrac{r_{\pi 1}}{r_{\pi 1} + (\beta + 1) R_{E1}}v_i\\
+&v_i = v_s \dfrac{R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1})}{R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) + R_s}
+\end{align}
+
+Từ (1), (2) $\rightarrow v_{be1} = 3.87 \cdot 10^{-3} \cdot v_s$\\
+Để Q1 thỏa tín hiệu nhỏ, $v_{be1} \le 10mV \rightarrow \boxed{v_s \le 2.58\,V}$\\
+
+Xét Q2:
+\begin{align}
+v_{be2} &= \dfrac{r_{\pi 2}}{r_{\pi 2} + (\beta + 1) R_{E2}}v_{o_1} \notag \\
+        &= -\beta i_{b1} [R_{C1} \parallel (r_{\pi 2} + (\beta + 1) R_{E2})] \cdot \dfrac{r_{\pi 2}}{r_{\pi 2} + (\beta + 1) R_{E2}}\\
+i_{b1}  &= \dfrac{v_s}{R_s} \cdot \dfrac{R_s \parallel R_{th}}{R_s \parallel R_{th} + r_{\pi 1} + (\beta + 1) R_{E1}}
+\end{align}
+
+Từ (3), (4) $\rightarrow v_{be2} = -6.52 \cdot 10^{-3} \cdot v_s$\\
+Để Q2 thỏa tín hiệu nhỏ, $|v_{be2}| \le 10mV \rightarrow \boxed{v_{s} \le 1.53\,V}$\\
+
+Vậy biên độ lớn nhất của $V_m$ để tín hiệu là nhỏ ở cả hai tầng là $\boxed{1.53\,V}$\\
+
+%Chèn hình mô phỏng vào
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+d. Mắc thêm tụ bypass $R_{E1}$ để cải thiện độ lợi của mạch.
+
+Khi đó:
+\begin{align*}
+A_{vo_1} &= \frac{v_{o_1}}{v_i} = \frac{v_{o_1}}{i_{b_1}} \cdot \frac{i_{b_1}}{v_i} \\
+         &= -\beta \cdot 
+            \left\{ 
+              \left[ 
+                R_{C1} \parallel \left( r_{\pi2} + (\beta + 1) R_{E2} \right) 
+              \right] 
+            \right\}
+            \cdot \frac{1}{r_{\pi 1}} \\
+         &= -205.92
+\end{align*}
+
+\begin{align*}
+A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2}}{v_{o_1}} \\
+         &= \dfrac{(\beta + 1)(R_{E2})}{r_{\pi 2} + (\beta + 1) R_{E2}} \\
+         &= 0.99
+\end{align*}
+
+\boxed{A_{v_o} = A_{vo_1} \cdot A_{vo_2} \cdot \dfrac{R_{in2}}{R_{in2} + R_{out1}} = -190.12}\\
+(với $R_{in2} = r_{\pi 2} + (\beta + 1) R_{E2}$ và $R_{out1} = R_{C1}$)\\
+
+\boxed{A_v = A_{v_o} \cdot \dfrac{R_L}{R_L + R_{out2}} = -187.81}
+(với $R_{out2} = R_{E2} \parallel \dfrac{r_{\pi 2}}{\beta +1}$)\\ 
+
+\boxed{G_v = A_v \cdot \dfrac{R_{in1}}{R_{in1} + R_s} = -6.6}
+với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1}) = 3.68\,\text{k}\Omega}\\\\
+\boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}\\
+
+%Chèn hình mô phỏng Gv
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
