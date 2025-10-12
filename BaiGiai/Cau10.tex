@@ -5,7 +5,7 @@ Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $V_{CC}$=9V. 
 	\includegraphics[scale=0.5]{image/De_C10.png}
 \end{figure}
 
-a. Thiết kế mạch để có $Q_1$ (0.5\,mA; 3\,V); $Q_2$ (2\,mA; 6\,V).\\  
+a. Thiết kế mạch để có $Q_1$ (0.5\,mA; 6\,V); $Q_2$ (2\,mA; 6\,V).\\  
 Đặt nguồn $v_s = V_m \sin(\omega t)$ có nội trở $R_s = 100\,\text{k}\Omega$ vào mạch. Ngõ ra nối với tải $\mathrm{R_L} = 1\,\text{k}\Omega$.  
 
 b. Tính $A_{v_o}$, $A_v$, $G_v$, $R_i$, $R_o$ của mạch.\\
@@ -15,11 +15,11 @@ c. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ �
 \textbf{Bài giải}
 \end{center}
 
-\textbf{Xét tầng 1:} $Q_1 (I_C = 0.9\,\text{mA},\, V_{CE} = 6\,\text{V})$
+\textbf{Xét tầng 1:} $Q_1 (I_C = 0.5\,\text{mA},\, V_{CE} = 6\,\text{V})$
 
 Giả sử:
 \begin{align*}
-I_C &= 0.9\,\text{mA} \\
+I_C &= 0.5\,\text{mA} \\
 I_B &= \frac{I_C}{\beta + 1} = 5 \times 10^{-3}\,\text{mA}
 \end{align*}
 
@@ -31,7 +31,7 @@ R_E \gg \frac{R_B}{\beta + 1} \Rightarrow R_E = \frac{R_B}{10(\beta + 1)}
 Chọn:
 \begin{align*}
 R_E &= 1\,\text{k}\Omega \\
-R_B &= 10.1\,\text{k}(\beta + 1) \approx 10\,\text{k}\Omega
+R_B &= 10 \times 1 \times (\beta + 1) = 10\,\text{k}\Omega
 \end{align*}
 
 Phương trình vòng C–E:
@@ -40,7 +40,7 @@ Phương trình vòng C–E:
 \end{align*}
 Suy ra:
 \begin{align*}
-R_C = \frac{V_{CC} - V_{CE} - I_E R_E}{I_C} = 3.98\,\text{k}\Omega
+R_C = \frac{V_{CC} - V_{CE} - I_E R_E}{I_C} = 5\,\text{k}\Omega
 \end{align*}
 
 Phương trình vòng B–E:
@@ -49,16 +49,16 @@ Phương trình vòng B–E:
 \end{align*}
 Suy ra:
 \begin{align*}
-V_{TH} = 1.76\,\text{V}
+V_{TH} = 1.25\,\text{V}
 \end{align*}
 
 Từ cầu phân áp:
 \begin{align*}
-V_{TH} = V_{CC} \frac{R_2}{R_1 + R_2} = 1.76
+V_{TH} = V_{CC} \frac{R_2}{R_1 + R_2} = 1.25
 \end{align*}
 Giải ra:
 \begin{align*}
-R_1 = 50.8\,\text{k}\Omega, \quad R_2 = 12.4\,\text{k}\Omega
+R_1 = 72\,\text{k}\Omega, \quad R_2 = 11.74k\,\text{k}\Omega
 \end{align*}
 
 Từ công thức điện trở tương đương:
@@ -67,13 +67,18 @@ Từ công thức điện trở tương đương:
 \end{align*}
 
 Kết quả:
-\begin{align*}
-R_C &= 3.98\,\text{k}\Omega \\
-R_E &= 1\,\text{k}\Omega \\
-R_1 &= 50.8\,\text{k}\Omega \\
-R_2 &= 12.4\,\text{k}\Omega \\
+\[
+\boxed{
+\begin{array}{ll}
+R_C &= 5\,\text{k}\Omega\\
+R_E &= 1\,\text{k}\Omega\\
+R_1 &= 72\,\text{k}\Omega\\
+R_2 &= 11.74\,\text{k}\Omega\\
 R_B &= 10\,\text{k}\Omega
-\end{align*}
+\end{array}
+}
+\]
+\\
 
 \textbf{Xét tầng 2:} $Q_2 (I_C = 2\,\text{mA},\, V_{CE} = 6\,\text{V})$
 
@@ -88,7 +93,7 @@ Phương trình vòng C–E:
 \end{align*}
 Suy ra:
 \begin{align*}
-R_{C2} = 1\,\text{k}\Omega
+R_{C2} = 0.5\,\text{k}\Omega
 \end{align*}
 
 Phương trình vòng B–E:
@@ -97,29 +102,38 @@ Phương trình vòng B–E:
 \end{align*}
 Suy ra:
 \begin{align*}
-V_{TH2} = 2.92\,\text{V}
+V_{TH2} = 2.9\,\text{V}
 \end{align*}
 
 Từ cầu phân áp:
 \begin{align*}
-V_{TH2} = V_{CC} \frac{R_2}{R_1 + R_2} = 2.92
+V_{TH2} = V_{CC} \frac{R_2}{R_1 + R_2} = 2.9
 \end{align*}
 Giải ra:
 \begin{align*}
-R_1 = 13.27\,\text{k}\Omega, \quad R_2 = 6.37\,\text{k}\Omega
+R_1 = 31\,\text{k}\Omega, \quad R_2 = 14.75\,\text{k}\Omega
 \end{align*}
 
 Kết quả:
-\begin{align*}
-R_{C2} &= 1\,\text{k}\Omega \\
-R_{E2} &= 1\,\text{k}\Omega \\
-R_{TH2} &= 10\,\text{k}\Omega \\
-R_1 &= 13.27\,\text{k}\Omega \\
-R_2 &= 6.37\,\text{k}\Omega
-\end{align*}
+\[
+\boxed{
+\begin{array}{ll}
+R_{C2} &= 0.5\,\text{k}\Omega\\
+R_{E2} &= 1\,\text{k}\Omega\\
+R_{TH2} &= 10\,\text{k}\Omega\\
+R_1 &= 31\,\text{k}\Omega\\
+R_2 &= 14.75\,\text{k}\Omega
+\end{array}
+}
+\]
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/Diem_Q_C10.png}
+\end{figure}
+\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 xấp xỉ thỏa yêu cầu đề bài.\\
 
 \textbf{b) Tính toán thông số:}
-
 \begin{align*}
 g_{m1} &= \frac{I_{C1} (\text{mA})}{V_T (\text{mV})} = 0.02 \\
 r_{\pi1} &= \frac{\beta}{g_{m1}} = \frac{100}{0.02} = 5\,\text{k}\Omega \\
