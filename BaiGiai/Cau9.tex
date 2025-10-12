@@ -53,11 +53,22 @@ Có: $\vcenter{
 \end{aligned}
 \right.
 $}
-}$\\
+}$
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/Diem_Q_C9.png}
+\end{figure}
+\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 thỏa yêu cầu đề bài.
 
 %Chèn hình tín hiệu nhỏ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/tin_hieu_nho_C9.png}
+\end{figure}
+b.
 $r_{\pi 1} = \dfrac{V_T}{I_{B1}} = \dfrac{0.025}{0.5/100} = 5\text{k}\Omega$\\ \\
 $r_{\pi 2} = \dfrac{V_T}{I_{B2}} = \dfrac{0.025}{2/100} = 1.25\text{k}\Omega$
 
@@ -89,6 +100,13 @@ A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2
 với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) = 12.79\,\text{k}\Omega}\\\\
 \boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}\\
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C9b.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=-0.7$ đúng với $G_v=-0.7$ tính được.
+
+
 c. Xét Q1: 
 \begin{align}
 &v_{be1} = \dfrac{r_{\pi 1}}{r_{\pi 1} + (\beta + 1) R_{E1}}v_i\\
@@ -109,6 +127,13 @@ Từ (3), (4) $\rightarrow v_{be2} = -6.52 \cdot 10^{-3} \cdot v_s$\\
 Để Q2 thỏa tín hiệu nhỏ, $|v_{be2}| \le 10mV \rightarrow \boxed{v_{s} \le 1.53\,V}$\\
 
 Vậy biên độ lớn nhất của $V_m$ để tín hiệu là nhỏ ở cả hai tầng là $\boxed{1.53\,V}$\\
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/Vm_C9c.png}
+\end{figure}
+\textbf{Nhận xét:} Với $V_m$ = 1.9V, có thể thấy mạch bị xén. Chọn $V_m$ = 1.9V để có thể thấy rõ được mạch bị xén, 
+nếu gần với 1.53V sẽ khó nhận ra mạch bị xén. 
 
 %Chèn hình mô phỏng vào
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -147,3 +172,8 @@ với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1}) = 3.68\,\text{k}\Omega}\\\\
 %Chèn hình mô phỏng Gv
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C9b.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=-6.2$ gần đúng với $G_v=-6.6$ tính được.
