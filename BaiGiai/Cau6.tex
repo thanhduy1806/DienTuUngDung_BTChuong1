@@ -1,1 +1,166 @@
 \section{CÂU 6}
+Cho mạch khuếch đại tín hiệu được ghép liên tầng như hình vẽ. Giả sử các tụ có điện dung rất lớn. Các thông số: $\beta = 100$, $K_n = 1\,\text{mA}/\text{V}^2$, $V_{TN} = 1\,\text{V}$. BJT có $V_A = \infty$ và FET có $\lambda = 0$.
+
+a) Tìm điểm hoạt động Q của BJT.  
+Đặt $\mathrm{v_s} = V_m\sin(\omega t)$ vào mạch. Ngõ ra nối với tải $\mathrm{R_L} = 1\,\text{k}\Omega$.  
+b) Tìm $A_{V_0}$, Gv, Ri, Ro của mạch.  
+c) Bỏ tụ $\mathrm{C_B}$ ra khỏi mạch. Lập lại câu a và b. Từ đó, nêu vai trò của tụ $\mathrm{C_B}$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/DE_C6.png}
+\end{figure}
+
+\textbf{Tầng 1:}
+Chia áp giữa điện trở $1\,\text{M}\Omega$ và $4\,\text{M}\Omega$:
+\begin{align*}
+V_{G1} &= 15 \cdot \frac{1}{1+4} = 3\,\text{V}
+\end{align*}
+
+Giả sử FET hoạt động ở vùng bão hòa:
+\begin{align*}
+I_D &= \frac{1}{2} K_n (V_{GS} - V_{TN})^2
+\end{align*}
+
+Mà:
+\begin{align*}
+V_{GS} &= V_G - V_S = 3 - 9I_D
+\end{align*}
+
+Thay vào:
+\begin{align*}
+I_D &= \frac{1}{2} \cdot 1 \cdot (3 - 9I_D - 1)^2
+\end{align*}
+
+Giải ra:
+\begin{align*}
+I_D &= 0.31\,\text{mA} \quad \text{hoặc} \quad I_D = 0.16\,\text{mA}
+\end{align*}
+
+Với $I_D = 0.31\,\text{mA}$:
+\begin{align*}
+V_{GS} &= 3 - 9 \cdot 0.31 = 0.21\,\text{V} < V_{TN} \quad \text{(Loại)}
+\end{align*}
+
+Với $I_D = 0.16\,\text{mA}$:
+\begin{align*}
+V_{GS} &= 3 - 9 \cdot 0.16 = 1.56\,\text{V} > V_{TN}
+\end{align*}
+
+\begin{align*}
+V_{DS} &= 15 - 0.16 \cdot (15 + 9) = 11.16\,\text{V} > V_{GS} - V_{TN} = 1.56 - 1 = 0.56\,\text{V}
+\end{align*}
+
+Vậy điểm Q: $Q_1(0.16\,\text{mA};\, 11.16\,\text{V})$
+ 
+Áp dụng định lý Thevenin cho phần mạch chứa nguồn, $R_1$ và $R_2$:
+\begin{align*}
+V_{BB} &= 15 \cdot \frac{43}{43 + 160} = 3.18\,\text{V} \\
+R_{BB} &= 160\,\text{k}\Omega \parallel 43\,\text{k}\Omega = 33.89\,\text{k}\Omega
+\end{align*}
+
+Giả sử BJT hoạt động ở chế độ khuếch đại:
+\begin{align*}
+I_B &= \frac{V_{BB} - V_{BE(\text{on})}}{R_{BB} + (\beta + 1) R_{E2}} = \frac{3.18 - 0.7}{33.89 + 101 \cdot 1.6} = 0.013\,\text{mA} \\
+I_C &= 0.013 \cdot 100 = 1.3\,\text{mA} \\
+V_{CE} &= V_{CC} - I_C (R_{C2} + R_{E2}) = 15 - 1.3 \cdot (4.7 + 1.6) = 6.81\,\text{V} > V_{CE(\text{sat})}
+\end{align*}
+
+Vậy điểm Q: $Q_2(1.3\,\text{mA};\, 6.81\,\text{V})$
+
+\textbf{Tầng 3:}
+
+Áp dụng định lý Thevenin cho phần mạch chứa nguồn, $R_3$ và $R_4$:
+\begin{align*}
+V_{BB} &= 15 \cdot \frac{120}{91 + 120} = 8.53\,\text{V} \\
+R_{BB} &= 120\,\text{k}\Omega \parallel 91\,\text{k}\Omega = 51.75\,\text{k}\Omega
+\end{align*}
+
+Giả sử BJT hoạt động ở chế độ khuếch đại:
+\begin{align*}
+I_B &= \frac{V_{BB} - V_{BE(\text{on})}}{R_{BB} + (\beta + 1) R_{E2}} = \frac{8.53 - 0.7}{51.75 + 101 \cdot 2.2} = 0.029\,\text{mA} \\
+I_C &= 0.029 \cdot 100 = 2.9\,\text{mA} \\
+V_{CE} &= V_{CC} - I_C R_{E2} = 15 - 2.9 \cdot 2.2 = 8.62\,\text{V} > V_{CE(\text{sat})}
+\end{align*}
+
+Vậy điểm Q: $Q_3(2.9\,\text{mA};\, 8.62\,\text{V})$
+
+\textbf{b) Tìm $A_v$, $G_v$, $R_i$, $R_o$ của mạch}
+
+\textbf{Tầng 1:}
+\begin{align*}
+g_m &= K_n(V_{GS} - V_{TN}) = 1 \cdot (1.56 - 1) = 0.56\,\text{mS} \\
+R_{in1} &= 4\,\text{M}\Omega \parallel 1\,\text{M}\Omega = 0.8\,\text{M}\Omega \\
+R_{out1} &= 15\,\text{k}\Omega \\
+A_{vo1} &= -0.56 \cdot 15 = -8.4
+\end{align*}
+
+\textbf{Tầng 2:}
+\begin{align*}
+r_\pi &= \frac{V_T}{I_B} = \frac{0.026}{0.013} = 2.11\,\text{k}\Omega \\
+R_{in2} &= 160\,\text{k}\Omega \parallel 43\,\text{k}\Omega \parallel 2.11\,\text{k}\Omega = 2.11\,\text{k}\Omega \\
+R_{out2} &= R_{C2} = 4.7\,\text{k}\Omega \\
+A_{vo2} &= -\frac{\beta R_{C2}}{r_\pi} = -\frac{100 \cdot 4.7}{2.11} = -222.75
+\end{align*}
+
+\textbf{Tầng 3:}
+\begin{align*}
+r_e &= \frac{V_T}{I_E} = \frac{0.026}{2.9} = 0.01\,\text{k}\Omega \\
+R_{in3} &= 91\,\text{k}\Omega \parallel 120\,\text{k}\Omega \parallel 221\,\text{k}\Omega = 42\,\text{k}\Omega \\
+R_{out3} &= r_e \parallel R_{E3} = 0.01\,\text{k}\Omega \parallel 2.2\,\text{k}\Omega = 0.01\,\text{k}\Omega \\
+A_{vo3} &= \frac{R_{E3}}{R_{E3} + r_e} = \frac{2.2}{2.2 + 0.01} = 1
+\end{align*}
+
+\textbf{Ghép tầng:}
+\begin{align*}
+A_v &= A_{vo1} \cdot \frac{R_{in2}}{R_{out1} + R_{in2}} \cdot A_{vo2} \cdot \frac{R_{in3}}{R_{out2} + R_{in3}} \cdot A_{vo3} \cdot \frac{R_L}{R_{out3} + R_L} \\
+&= -8.4 \cdot \frac{2.11}{15 + 2.11} \cdot (-222.75) \cdot \frac{42}{4.7 + 42} \cdot 1 \cdot 1 \\
+&= 207.5 \\
+G_v &= A_v \cdot \frac{R_{in1}}{R_s + R_{in1}} = 207.5 \cdot 1 = 207.5 \\
+R_i &= R_{in1} = 0.8\,\text{M}\Omega \\
+R_o &= R_{out3} = 0.01\,\text{k}\Omega
+\end{align*}
+
+\textbf{c) Vẽ dạng sóng ngõ vào $v_s$ và $v_o$ khi đi qua từng tầng (vị trí trước khi đi qua tụ ghép)}
+
+\textbf{Tầng 1:}
+\begin{align*}
+\text{Tín hiệu DC tại cực D:} \quad V_D &= V_{DS} + V_S = 11.16 + 0.16 \cdot 9 = 12.6\,\text{V} \\
+\text{Tín hiệu AC vào tầng 1:} \quad v_{i1} &= v_s \cdot \frac{R_{in1}}{R_{in1} + R_s} = 5\sin(\omega t) \cdot 1 = 5\sin(\omega t)\,\text{mV} \\
+v_{gs} &= 5\sin(\omega t)\,\text{mV} \\
+\text{Tín hiệu AC ra tầng 1:} \quad v_{o1} &= A_{vo1} \cdot v_{i1} = -8.4 \cdot 5\sin(\omega t) = -42\sin(\omega t)\,\text{mV} \\
+\text{Ghép tải:} \quad v_{i2} &= \frac{R_{in2}}{R_{out1} + R_{in2}} \cdot v_{o1} = \frac{2.11}{15 + 2.11} \cdot 42\sin(\omega t) = -5.2\sin(\omega t)\,\text{mV}
+\end{align*}
+
+\textbf{Tầng 2:}
+\begin{align*}
+\text{Tín hiệu DC tại cực C:} \quad V_C &= V_{CE} + V_E = 6.81 + 1.3 \cdot 1.6 = 8.9\,\text{V} \\
+\text{Tín hiệu AC vào tầng 2:} \quad v_{i2} &= -5.2\sin(\omega t)\,\text{mV} \\
+v_{be} &= -5.2\sin(\omega t)\,\text{mV} \\
+\text{Tín hiệu AC ra tầng 2:} \quad v_{o2} &= A_{vo2} \cdot v_{i2} = 222.75 \cdot 5.2\sin(\omega t) = 1154\sin(\omega t)\,\text{mV} \\
+\text{Ghép tải:} \quad v_{i3} &= \frac{R_{in3}}{R_{out2} + R_{in3}} \cdot v_{o2} = \frac{42}{4.7 + 42} \cdot 1154\sin(\omega t) = 1038\sin(\omega t)\,\text{mV}
+\end{align*}
+
+\textbf{Tầng 3:}
+\begin{align*}
+\text{Tín hiệu DC:} \quad V_E &= 2.9 \cdot 2.2 = 6.38\,\text{V} \\
+\text{Tín hiệu AC vào tầng 3:} \quad v_{i3} &= 1038\sin(\omega t)\,\text{mV} \\
+v_{be} &= v_{i3} \cdot \frac{r_\pi}{r_\pi + (\beta + 1) R_E} = 1038\sin(\omega t) \cdot \frac{1}{1 + 220} = 4.7\sin(\omega t)\,\text{mV} \\
+\text{Tín hiệu AC ra tầng 3:} \quad v_{o3} &= A_{vo3} \cdot v_{i3} = 1 \cdot 1038\sin(\omega t) = 1038\sin(\omega t)\,\text{mV} \\
+\text{Ghép tải:} \quad v_L &= \frac{R_L}{R_{out3} + R_L} \cdot v_{o3} = 1 \cdot 1038\sin(\omega t) = 1038\sin(\omega t)\,\text{mV}
+\end{align*}
+
+\begin{figure}[H]
+	\includegraphics[scale=0.3]{image/CAU6_1.png}
+\end{figure}
+Qua tầng 1
+
+\begin{figure}[H]
+	\includegraphics[scale=0.3]{image/CAU6_2.png}
+\end{figure}
+Qua tầng 2
+
+\begin{figure}[H]
+	\includegraphics[scale=0.3]{image/CAU6_3.png}
+\end{figure}
+Qua tầng 3
