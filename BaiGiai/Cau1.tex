@@ -1,1 +1,124 @@
 \section{CÂU 1}
+\begin{flushleft}
+Cho mạch khuếch đại tín hiệu như hình vẽ. 
+Các tụ $C_1$, $C_2$ và $C_3$ có giá trị rất lớn. \\[6pt]
+
+\textbf{Hình 1:} Các giá trị 
+$R_1 = 500\,k\Omega$, 
+$R_2 = 1.4\,M\Omega$, 
+$R_S = 33\,k\Omega$, 
+$R_D = 82\,k\Omega$, 
+$V_{DD} = 16\,V$. 
+Mosfet có 
+$K_n = 250\,\mu A/V^2$, 
+$V_{TN} = 1.2\,V$ 
+và $V_A = \infty$. \\[6pt]
+
+\textbf{Hình 2:} Các giá trị 
+$R_1 = 2.2\,M\Omega$, 
+$R_2 = 2.2\,M\Omega$, 
+$R_S = 22\,k\Omega$, 
+$R_D = 18\,k\Omega$ 
+và $V_{DD} = 20\,V$. 
+FET có 
+$K_p = 400\,\mu A/V^2$, 
+$V_{TP} = -1.5\,V$ 
+và $V_A = \infty$.
+\end{flushleft}
+
+a) Vẽ VTC của mạch và tìm điểm hoạt động Q của BJT.\\
+Đặt $\mathrm{v_s}$ = $V_msin(\omega t$) vào mạch. Ngõ ra nối với tải $\mathrm{R_L}$=1k$\Omega$.\\
+b) Tìm $\mathrm{A_{V_0}}$, $\mathrm{A_{V}}$ Gv, Ri, Ro của mạch.\\
+c)  Tìm biên độ lớn nhất của $V_m$ để sóng ngõ ra không méo dạng. \\
+d) Lựa chọn các tụ $\mathrm{C_{C_1}}$, $\mathrm{C_{C_2}}$, $\mathrm{C_{C_3}}$ để mạch có $\mathrm{f_L} = 100 Hz$.\\
+\begin{center}
+\textbf{Bài giải}
+\end{center}
+Hình 1: \\
+
+
+\subsection*{a) Vẽ VTC của mạch và tìm điểm hoạt động Q của BJT.}
+\begin{flushleft}
+Xét mạch phân cực DC: \\
+\end{flushleft}
+
+
+\textbf{Chia áp giữa $R_1$ và $R_2$:}
+\begin{flushleft}
+$V_G = V_{DD} \dfrac{R_2}{R_1 + R_2} = 4.21\,V$
+\end{flushleft}
+
+\textbf{Giả sử FET hoạt động ở miền bão hòa:}
+\begin{flushleft}
+$I_D = \dfrac{k_n}{2}(V_{GS} - V_{TN})^2$
+\end{flushleft}
+
+\textbf{Ta có:}
+\begin{flushleft}
+$V_{GS} = V_G - V_S = 4.21 - 33k \cdot I_D$ \\[6pt]
+$\Rightarrow V_{GS} - V_{TN} = 3.01 - 33k \cdot I_D$ \\[6pt]
+$\dfrac{k_n}{2} = \dfrac{2.5 \times 10^{-4}}{2} = 1.25 \times 10^{-4}$ \\[6pt]
+$\Rightarrow I_D = 1.25 \times 10^{-4}(3.01 - 33k \cdot I_D)^2$
+\end{flushleft}
+
+\textbf{Giải ra được hai nghiệm:}
+\begin{flushleft}
+$I_{D1} \approx 1.21 \times 10^{-4}\,A, \quad I_{D2} \approx 6.87 \times 10^{-5}\,A$
+\end{flushleft}
+
+\textbf{Với $I_D = 1.21 \times 10^{-4}\,A$:}
+\begin{flushleft}
+$V_{GS} = 4.21 - 33k \times 1.21 \times 10^{-4} = 0.22\,V < V_{TN} \Rightarrow \text{loại}$
+\end{flushleft}
+
+\textbf{Với $I_D = 6.87 \times 10^{-5}\,A$:}
+\begin{flushleft}
+$V_{GS} = 4.21 - 33k \times 6.87 \times 10^{-5} = 1.94\,V > V_{TN} \Rightarrow \text{chọn}$
+\end{flushleft}
+
+\textbf{Tính $V_{DS}$:}
+\begin{flushleft}
+$V_{DS} = 16 - I_D (R_D + R_S) = 16 - 6.87\times10^{-5}(82k + 33k) = 8.09\,V$
+\end{flushleft}
+
+\begin{flushleft}
+\boxed{Q(I_{DQ}, V_{DSQ}) = Q(68.74~\mu A,~8.09~V)}
+\end{flushleft}
+
+\subsection*{b) Đặt $v_i = V_m \sin(\omega t)$ vào mạch. Tìm $A_v$, $A_{vo}$, $G_v$, $R_i$, $R_o$ của mạch.}
+
+\begin{flushleft}
+$R_{in} = R_G = R_1 // R_2 \approx 368.42\,k\Omega$ \\[6pt]
+$R_{out} = R_D = 82\,k\Omega$ \\[6pt]
+$A_{vo} = \dfrac{v_o}{v_i}\bigg|_{R_L \to \infty} = -g_m R_D = -15.17$ \\[6pt]
+$I_{D} = k_n (V_{GS} - V_{TN})^2 = 250\,\mu A/V^2 (1.94 - 1.2)^2 \approx 1.85 \times 10^{-4}\,A$ \\[6pt]
+$A_v = A_{vo} \cdot \dfrac{R_L}{R_L + R_{out}} = -15.17 \cdot \dfrac{470\times10^3}{470\times10^3 + 82\times10^3} \approx -12.92$ \\[6pt]
+$G_v = \dfrac{v_o}{v_{sig}} = A_v \cdot \dfrac{R_{in}}{R_{in} + R_{sig}} = -12.88$
+\end{flushleft}
+
+\subsection*{c) Tìm biên độ lớn nhất của $V_m$ để sóng ngõ ra không méo dạng.}
+
+\begin{flushleft}
+$v_{gs(max)} = 8.09 - 1.02 = 7.07\,V$ \\[6pt]
+$v_{gs(max)} = \dfrac{v_{ds(max)}}{|A_v|} = 0.547\,V$
+\end{flushleft}
+
+\subsection*{d) Lựa chọn các tụ $C_1$, $C_2$, $C_3$ để mạch có $f_L = 100\,Hz$}
+
+\textbf{Tại $C_1$:}
+\begin{flushleft}
+$R_{C1eq} = R_{sig} + R_{in} = 1k + 368.42k = 369.42k\Omega$ \\[6pt]
+$C_1 = \dfrac{1}{2\pi f_L R_{C1eq}} = 4.31\,nF$
+\end{flushleft}
+
+\textbf{Tại $C_2$:}
+\begin{flushleft}
+$R_{C2eq} = R_D + R_3 = 552k\Omega$ \\[6pt]
+$C_2 = \dfrac{1}{2\pi f_L R_{C2eq}} = 2.88\,nF$
+\end{flushleft}
+
+\textbf{Tại $C_3$:}
+\begin{flushleft}
+$R_{C3eq} = R_S // \dfrac{1}{g_m} = 4.64k\Omega$ \\[6pt]
+$C_3 = \dfrac{1}{2\pi f_L R_{C3eq}} = 342.67\,nF$
+\end{flushleft}

@@ -1,1 +1,102 @@
-\section{CÂU 2}
+\section{Câu 2}
+\subsection*{a) Xác định điểm làm việc Q của mạch.}
+
+\begin{flushleft}
+Cho mạch: \\
+$V_{EE} = 20\,V, \quad V_{CC} = -25\,V, \quad R_E = 10\,k\Omega, \quad R_C = 6.5\,k\Omega, \quad \beta = 80$
+\end{flushleft}
+
+\textbf{Tính dòng $I_{EQ}$:}
+\begin{flushleft}
+$I_{EQ} = \dfrac{V_{EE} - V_{BE}}{R_E} = \dfrac{20 - 0.3}{10k} = 1.93\,\text{mA}$
+\end{flushleft}
+
+\textbf{Tính hệ số $\alpha$:}
+\begin{flushleft}
+$\alpha = \dfrac{\beta}{\beta + 1} = \dfrac{80}{81} \approx 0.99$
+\end{flushleft}
+
+\textbf{Suy ra dòng $I_{CQ}$:}
+\begin{flushleft}
+$I_{CQ} = \alpha I_{EQ} = 0.99 \times 1.93\,\text{mA} = 1.91\,\text{mA}$
+\end{flushleft}
+
+\textbf{Tính điện áp $V_{CQ}$:}
+\begin{flushleft}
+$V_{CQ} = I_{CQ} R_C + (-25) = 1.91\,\text{mA} \times 6.5k - 25 = -12.61\,V$
+\end{flushleft}
+
+\textbf{Tính điện áp $V_{EQ}$:}
+\begin{flushleft}
+$V_{EQ} = 20 - R_E I_{EQ} = 20 - 10k \times 1.93\,\text{mA} = 0.7\,V$
+\end{flushleft}
+
+\textbf{Tính $V_{EC}$:}
+\begin{flushleft}
+$V_{EC} = V_{EQ} - V_{CQ} = 0.7 - (-12.61) = 13.31\,V$
+\end{flushleft}
+
+\textbf{Vậy điểm Q của mạch là:}
+\begin{flushleft}
+\boxed{Q(I_{CQ}, V_{ECQ}) = Q(1.91\,\text{mA}, 13.31\,\text{V})}
+\end{flushleft}
+\subsection*{b) Phân tích mạch tín hiệu nhỏ và tìm các hệ số khuếch đại.}
+
+\begin{flushleft}
+Ta có: \\
+$R_{in} = R_E // r_e$ \\
+$R_{out} = R_C$
+\end{flushleft}
+
+\textbf{Phương trình tín hiệu nhỏ:}
+\begin{flushleft}
+$v_{out} = -\alpha i_e R_C$ \\[6pt]
+$i_e = \dfrac{v_{in}}{r_e}$ \\[6pt]
+$\Rightarrow v_{out} = -\alpha \dfrac{v_{in}}{r_e} R_C$
+\end{flushleft}
+
+\textbf{Hệ số khuếch đại điện áp khi hở tải:}
+\begin{flushleft}
+$A_{V0} = \dfrac{v_{out}}{v_{in}} = -\dfrac{\alpha R_C}{r_e}$
+\end{flushleft}
+
+\textbf{Hệ số khuếch đại điện áp có tải:}
+\begin{flushleft}
+$A_V = A_{V0} \dfrac{R_L}{R_{out} + R_L}
+      = -\dfrac{\alpha R_C R_L}{r_e (R_C + R_L)}$
+\end{flushleft}
+
+\textbf{Độ lợi tổng từ nguồn:}
+\begin{flushleft}
+$G_V = \dfrac{v_{out}}{v_{sig}} 
+     = \dfrac{v_{out}}{v_{in}} \cdot \dfrac{v_{in}}{v_{sig}} 
+     = A_V \cdot \dfrac{R_{in}}{R_S + R_{in}}$
+\end{flushleft}
+
+\textbf{Suy ra:}
+\begin{flushleft}
+$G_V = \dfrac{\alpha R_C R_L R_{in}}
+            {r_e (R_C + R_L)(R_S + R_{in})}$
+\end{flushleft}
+
+\begin{flushleft}
+\boxed{G_V = \dfrac{\alpha R_C R_{in}}
+              {r_e (R_C + R_L)(R_S + R_{in})}}
+\end{flushleft}
+
+
+\subsection*{c) Lựa chọn tụ $C_1$, $C_2$ để mạch có $f_L = 100\,Hz$.}
+
+\textbf{Tụ $C_1$:}
+\begin{flushleft}
+$f_{C1} = \dfrac{1}{2\pi C_1 (R_S + R_E)} = 100\,Hz$ \\[6pt]
+$\Rightarrow C_1 = \dfrac{1}{2\pi f_{C1}(R_S + R_E)} 
+= 1.44\,nF$
+\end{flushleft}
+
+\textbf{Tụ $C_2$:}
+\begin{flushleft}
+$f_{C2} = \dfrac{1}{2\pi C_2 (R_C // R_L)} = 100\,Hz$ \\[6pt]
+$\Rightarrow C_2 = \dfrac{1}{2\pi f_{C2}(R_C // R_L)} 
+= 563.16\,\mu F$
+\end{flushleft}
