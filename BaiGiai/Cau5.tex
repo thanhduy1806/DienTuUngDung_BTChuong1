@@ -1,1 +1,81 @@
 \section{CÂU 5}
+Cho mạch khuếch đại tín hiệu như hình vẽ. Giả sử các tụ có giá trị rất lớn. BJT có $\beta = 100$ và $V_A = \infty$.
+
+\begin{enumerate}
+    \item[a)] Tìm điểm hoạt động Q của BJT.
+    \item[] Đặt $v_s = V_m \sin(\omega t)$ vào mạch. Ngõ ra nối với tải $R_L = 1\,\text{k}\Omega$.
+    \item[b)] Tìm $A_{vo}$, $G_v$, $R_i$, $R_o$ của mạch.
+    \item[c)] Bỏ tụ $C_B$ ra khỏi mạch. Lập lại câu a và b. Từ đó, nêu vai trò của tụ $C_B$.
+\end{enumerate}
+\begin{center}
+\textbf{Bài giải}
+\end{center}
+a) VTC  của ngõ ra so với ngõ vào
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.35]{image/CAU5A_1.png}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.35]{image/CAU5A_2.png}
+\end{figure}
+b) Lựa chọn mạch phân cực
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.35]{image/CAU5B.png}
+\end{figure}
+c) Lựa chọn C1 C2:
+
+\textbf{Xác định các thông số tầng 1:}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/BAI5C_1.png}
+\end{figure}
+
+
+\begin{align*}
+R_{th} &= 880\,\Omega \\
+r_{e_1} &= \frac{V_T}{I_{E_1}} = \frac{25 \times 10^{-3}}{1.06 \times 10^{-3}} = 23.58\,\Omega \\
+R_{E_1}^* &= (R_E + r_{e_1}) \parallel 9\,\text{k}\Omega = 105\,\text{k}\Omega \\
+R_{in_1} &= R_{th} \parallel R_{E_1}^* = 878\,\Omega \\
+R_{out_1} &= R_E \parallel r_{e_1} = 23.04\,\Omega \\
+A_{vo_1} &= \frac{R_E}{R_E + r_{e_1}} = 0.98
+\end{align*}
+
+\textbf{Xác định các thông số tầng 2:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/BAI5C_2.png}
+\end{figure}
+\begin{align*}
+r_{e_2} &= \frac{V_T}{I_{E_2}} = \frac{25}{0.45} = 55.56\,\Omega \\
+g_{m_2} &= \frac{I_{C_2}}{V_T} = 0.018 \\
+R_{in_2} &= r_{e_2} = 55.56\,\Omega \\
+R_{out_2} &= R_{E_2} = 4\,\text{k}\Omega \\
+A_{vo_2} &= g_{m_2} \cdot r_{e_2} = 72
+\end{align*}
+
+\textbf{Tính toán tần số cắt và chọn tụ ghép:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.45]{image/BAI5C_3.png}
+\end{figure}
+\begin{align*}
+f_{c_1} &= f_{c_2} = 100\,\text{Hz} \\
+C_1 &= \frac{1}{2\pi (R_{in_1} + R_S) f_{c_1}} = 1.8\,\mu\text{F} \\
+C_2 &= \frac{1}{2\pi (R_{out_2} + R_L) f_{c_2}} = 0.39\,\mu\text{F}
+\end{align*}
+d) Đặt tín hiệu vào mạch:
+Xét vo1 so với vs:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.3]{image/BAI5D.png}
+\end{figure}
+Xét vo2 so với vs:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.3]{image/BAI5D_2.png}
+\end{figure}
+Sau khi mô phỏng các ngõ ra Vo1 và Vo2 so với tín hiệu ngõ vào Vs, ta thấy tín hiệu ngõ ra không bị méo, tức là tín hiệu nhỏ. Nhưng tín hiệu của ngõ ra tầng 1 lại có biên độ nhỏ hơn ngõ tín hiệu ngõ vào, còn tín hiệu ngõ ra của tầng 2 thì có biên độ lớn hơn tín hiệu ngõ vào. Tầng 1 do có RE khá lớn dẫn đến hệ số khuếch đại điện áp nhỏ hơn 1, còn tầng 2 thì có hệ số khuếch đại lớn hơn 1.\\
