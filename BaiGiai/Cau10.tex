@@ -144,23 +144,24 @@ r_{\pi2} &= \frac{\beta}{g_{m2}} = 1.25\,\text{k}\Omega
 Tầng 1:
 \begin{align*}
 R_{in1} &= R_{TH1} \parallel r_{\pi1} = \frac{10k \times 10k}{10k + 10k} = 3.3\,\text{k}\Omega \\
-R_{out1} &= R_{C1} = 3.38\,\text{k}\Omega \\
-A_{vo1} &= -g_{m1} R_{C1} = -79.6
+R_{out1} &= R_{C1} = 5\,\text{k}\Omega \\
+A_{vo1} &= -g_{m1} R_{C1} = -100
 \end{align*}
 
 Tầng 2:
 \begin{align*}
 R_{in2} &= R_{TH2} \parallel r_{\pi2} = 1.1\,\text{k}\Omega \\
-R_{out2} &= R_{C2} = 1\,\text{k}\Omega \\
-A_{vo2} &= -g_{m2} R_{C2} = -80
+R_{out2} &= R_{C2} = 0.5\,\text{k}\Omega \\
+A_{vo2} &= -g_{m2} R_{C2} = -40
 \end{align*}
 
 \begin{align*}
-A_{vo} &= A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2}}{R_{in2} + R_{out1}} = 137.3 \\
-A_{v} &= A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2} \parallel R_{out1}}{R_{in2} + R_{out1}} = 689.4 \\
-G_v &= A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 22
+A_{vo} &= A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2}}{R_{in2} + R_{out1}} = 721.3 \\
+A_{v} &= A_{vo} \cdot \frac{R_{L}}{R_{L} + R_{out2}} = 481 \\
+G_v &= A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 15
 \end{align*}
 
+\textbf{c) Tìm Vm để vs là tín hiệu nhỏ ở cả hai tầng:}\\
 Xét biên độ ngõ vào tầng 2:\\  
 Để ngõ ra nằm trong miền tuyến tính, chọn $v_{in}$ tầng 2 $\approx 10\,\text{mV}$.
 \begin{align*}
