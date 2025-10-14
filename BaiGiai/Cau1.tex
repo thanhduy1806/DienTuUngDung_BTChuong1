@@ -25,6 +25,11 @@ $K_p = 400\,\mu A/V^2$,
 $V_{TP} = -1.5\,V$ 
 và $V_A = \infty$.
 \end{flushleft}
+ 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Hinh_Cau_1.png}
+\end{figure}
 
 a) Vẽ VTC của mạch và tìm điểm hoạt động Q của BJT.\\
 Đặt $\mathrm{v_s}$ = $V_msin(\omega t$) vào mạch. Ngõ ra nối với tải $\mathrm{R_L}$=1k$\Omega$.\\
@@ -35,20 +40,20 @@ d) Lựa chọn các tụ $\mathrm{C_{C_1}}$, $\mathrm{C_{C_2}}$, $\mathrm{C_{C_
 \textbf{Bài giải}
 \end{center}
 Hình 1: \\
-
-
 \subsection*{a) Vẽ VTC của mạch và tìm điểm hoạt động Q của BJT.}
+
 \begin{flushleft}
 Xét mạch phân cực DC: \\
 \end{flushleft}
 
-
 \textbf{Chia áp giữa $R_1$ và $R_2$:}
+
 \begin{flushleft}
 $V_G = V_{DD} \dfrac{R_2}{R_1 + R_2} = 4.21\,V$
 \end{flushleft}
 
 \textbf{Giả sử FET hoạt động ở miền bão hòa:}
+
 \begin{flushleft}
 $I_D = \dfrac{k_n}{2}(V_{GS} - V_{TN})^2$
 \end{flushleft}
@@ -85,8 +90,24 @@ $V_{DS} = 16 - I_D (R_D + R_S) = 16 - 6.87\times10^{-5}(82k + 33k) = 8.09\,V$
 \boxed{Q(I_{DQ}, V_{DSQ}) = Q(68.74~\mu A,~8.09~V)}
 \end{flushleft}
 
-\subsection*{b) Đặt $v_i = V_m \sin(\omega t)$ vào mạch. Tìm $A_v$, $A_{vo}$, $G_v$, $R_i$, $R_o$ của mạch.}
+\textbf{Mô phỏng VTC bằng phần mềm:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{image/VTC_C1a_Hinh1.png}
+\end{figure}
 
+\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh1.png}
+\end{figure}
+
+\subsection*{b) Đặt $v_i = V_m \sin(\omega t)$ vào mạch. Tìm $A_v$, $A_{vo}$, $G_v$, $R_i$, $R_o$ của mạch.}
+\textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/sodotinhieunho_C1b_Hinh2.png}
+\end{figure}
 \begin{flushleft}
 $R_{in} = R_G = R_1 // R_2 \approx 368.42\,k\Omega$ \\[6pt]
 $R_{out} = R_D = 82\,k\Omega$ \\[6pt]
@@ -96,12 +117,26 @@ $A_v = A_{vo} \cdot \dfrac{R_L}{R_L + R_{out}} = -15.17 \cdot \dfrac{470\times10
 $G_v = \dfrac{v_o}{v_{sig}} = A_v \cdot \dfrac{R_{in}}{R_{in} + R_{sig}} = -12.88$
 \end{flushleft}
 
+\textbf{Mô phỏng điểm độ lợi tại ngõ ra:}\\
+\textbf{Nhận xét: } Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v = -12.86$ gần đúng với $G_v = -12.88$ tính được.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C1b_Hinh1.png}
+\end{figure}
+
 \subsection*{c) Tìm biên độ lớn nhất của $V_m$ để sóng ngõ ra không méo dạng.}
 
 \begin{flushleft}
 $v_{gs(max)} = 8.09 - 1.02 = 7.07\,V$ \\[6pt]
 $v_{gs(max)} = \dfrac{v_{ds(max)}}{|A_v|} = 0.547\,V$
 \end{flushleft}
+
+\textbf{Mô phỏng Vm Max tại ngõ ra:}\\
+\textbf{Nhận xét: } Với Channel A là ngõ vào với biên độ $V_m = 0.55 V $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $0.6 V$ thì ngõ ra bị méo dạng nhẹ.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh1.png}
+\end{figure}
 
 \subsection*{d) Lựa chọn các tụ $C_1$, $C_2$, $C_3$ để mạch có $f_L = 100\,Hz$}
 
@@ -122,3 +157,128 @@ $C_2 = \dfrac{1}{2\pi f_L R_{C2eq}} = 2.88\,nF$
 $R_{C3eq} = R_S // \dfrac{1}{g_m} = 4.64k\Omega$ \\[6pt]
 $C_3 = \dfrac{1}{2\pi f_L R_{C3eq}} = 342.67\,nF$
 \end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/fL_C1c_Hinh1.png}
+\end{figure}
+\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
+
+\textbf{Hình 2:} \\[6pt]
+\textbf{a) Vẽ VTC của mạch và tìm điểm hoạt động Q của fet.} \\[6pt]
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/DC_C1a_Hinh2.png}
+\end{figure}
+
+\textbf{Chia áp tại G:}
+\begin{flushleft}
+$V_G = V_{DD} \dfrac{R_1}{R_1 + R_2} = 20 \cdot \dfrac{2.2}{2.2 + 2.2} = 10\,V$
+\end{flushleft}
+
+\textbf{Giả sử mạch hoạt động ở vùng bão hoà:}
+\begin{flushleft}
+$I_D = \dfrac{K_P}{2}(V_{GS} - V_{TP})^2$ \\[4pt]
+$\Rightarrow I_D = \dfrac{0.4}{2}(V_{GS} + 1.5)^2$
+\end{flushleft}
+
+\textbf{Ta có:}
+\begin{flushleft}
+$V_{GS} = V_G - V_S = 10 - (20 - I_D R_S)$ \\[4pt]
+$\Rightarrow V_{GS} = -10 + 22 I_D \quad (1)$
+\end{flushleft}
+
+\textbf{Thay (1) vào biểu thức $I_D$, ta được:}
+\begin{flushleft}
+$I_D = 0.2(-10 + 22 I_D + 1.5)^2$ \\[4pt]
+$\Rightarrow I_D = 0.2(-8.5 + 22 I_D)^2$
+\end{flushleft}
+
+\textbf{Giải ra:}
+\begin{flushleft}
+$I_D = 0.455\,\text{mA} \Rightarrow V_{GS} = 8.17\,\text{mV (loại)}$ \\[4pt]
+$I_D = 0.328\,\text{mA} \Rightarrow V_{GS} = -2.78\,\text{V (nhận)}$
+\end{flushleft}
+
+\textbf{KVL tại D, ta có:}
+\begin{flushleft}
+$V_{DD} = I_D R_S + V_{SD} + I_D R_D$ \\[4pt]
+$\Rightarrow 20 = 22 I_D + V_{SD} + 18 I_D$ \\[4pt]
+$\Rightarrow V_{SD} = 6.87\,V$
+\end{flushleft}
+
+\textbf{Điểm Q:}
+\begin{flushleft}
+$Q(I_D, V_{SD}) = Q(0.328\,\text{mA},\,6.87\,\text{V})$
+\end{flushleft}
+
+\textbf{Mô phỏng VTC bằng phần mềm:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{image/VTC_C1a_Hinh2.png}
+\end{figure}
+
+\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh2.png}
+\end{figure}
+
+\textbf{b) Đặt $vs = VmSin(\omega t)$ (mV) vào mạch. Tìm AV, Avo, Gv, Ri, Ro của mạch.}
+\textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/sodotinhieunho_C1b_Hinh2.png}
+\end{figure}
+
+\begin{flushleft}
+$R_{in} = R_G = R_1 \parallel R_2 = 1{,}1\,M\Omega$ \\[4pt]
+$R_{out} = R_D = 18\,k\Omega$ \\[4pt]
+$A_{vo} = \dfrac{v_o}{v_i}\bigg|_{R_L \to \infty} = -g_m v_{gs} R_D = -g_m R_D = -9{,}22$ \\[4pt]
+Với $g_m = k_p (V_{GSQ} - V_TP) = \sqrt{2k_p I_{DQ}} = 0{,}512$ \\[4pt]
+$A_V = \dfrac{v_o}{v_i} = A_{vo} \dfrac{R_L}{R_L + R_{out}} \approx -8{,}88$ \\[4pt]
+$G_V = \dfrac{v_o}{v_{sig}} = A_V \dfrac{R_{in}}{R_{in} + R_{sig}} \approx -8{,}86$
+\end{flushleft}
+
+
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v = -8.9$ gần đúng với $G_v =-8.86$ tính được.
+
+\textbf{c) Biên độ lớn nhất của $V_m$ để sóng ngõ ra không méo dạng:}
+\begin{flushleft}
+$R_{sig} = 1\,k\Omega$ \\[4pt]
+$R_{th} = R_G = R_1 \parallel R_2 = 1{,}1\,M\Omega$ \\[4pt]
+$v_{gs} = v_s \dfrac{R_{th}}{R_{sig} + R_{th}} = v_s \dfrac{1{,}1\times10^{6}}{1{,}1\times10^{6} + 1\times10^{3}}$ \\[4pt]
+$\Rightarrow v_{gs} = 0{,}99909\,v_s$ \\[4pt]
+Điều kiện tín hiệu nhỏ: $v_{gs} \le 10\,mV$ \\[4pt]
+$\Rightarrow v_s \le \dfrac{10\,mV}{0{,}99909} = 10{,}01\,mV$ \\[6pt]
+\textbf{Kết luận:} $v_{gs} \approx 0{,}999\,v_s \quad \Rightarrow \quad v_{s,\text{max}} \approx 10\,mV$
+\end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh2.png}
+\end{figure}
+
+\textbf{d) Tần số thấp cắt gây ra tại $C_1$:}
+\begin{flushleft}
+$f_{C1} = \dfrac{1}{2\pi C_1 (R_{sig} + R_{in})} = 100\,Hz$ \\[4pt]
+$R_{sig} + R_{in} = 1{,}101\,M\Omega \Rightarrow C_1 = 1{,}45\,nF$
+\end{flushleft}
+\textbf{Tần số thấp cắt gây ra tại $C_2$:}
+\begin{flushleft}
+$f_{C2} = \dfrac{1}{2\pi C_2 (R_D + R_L)} = 100\,Hz$ \\[4pt]
+$R_D + R_L = 48\,k\Omega \Rightarrow C_2 = 3{,}26\,nF$
+\end{flushleft}
+
+\textbf{Tần số thấp cắt gây ra tại $C_3$:}
+\begin{flushleft}
+$f_{C3} = \dfrac{1}{2\pi C_3 (R_S \parallel \dfrac{1}{g_m})} = 100\,Hz$ \\[4pt]
+$R_S \parallel \dfrac{1}{g_m} = 661{,}27\,\Omega \Rightarrow C_3 = 2{,}4\,\mu F$
+\end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/fL_C1c_Hinh2.png}
+\end{figure}
+\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
+

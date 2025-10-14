@@ -1,6 +1,20 @@
 \section{Câu 2}
+Cho mạch khuếch đại tín hiệu như hình vẽ. Các tụ $C_1$, $C_2$ có giá trị rất lớn.  
+BJT có hệ số $\beta = 80$ và có mã là 2N2907.  
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.6]{image/De_C2.png}
+\end{figure}
+\begin{flushleft}
+a) Vẽ VTC của mạch (kiểm chứng sử dụng mô phỏng) và tìm điểm hoạt động Q của BJT. \\[6pt]
+Đặt $v_s = V_m \sin(\omega t)$ vào mạch. \\[6pt]
+b) Tìm $A_{vo}$, $A_v$, $G_v$, $R_i$, $R_o$ của mạch. \\[6pt]
+c) Lựa chọn các tụ $C_1$, $C_2$ để mạch có $f_L = 100\,\text{Hz}$.\\
+\end{flushleft}
+\begin{center}
+\textbf{Bài giải}
+\end{center}
 \subsection*{a) Xác định điểm làm việc Q của mạch.}
-
 \begin{flushleft}
 Cho mạch: \\
 $V_{EE} = 20\,V, \quad V_{CC} = -25\,V, \quad R_E = 10\,k\Omega, \quad R_C = 6.5\,k\Omega, \quad \beta = 80$
@@ -40,50 +54,28 @@ $V_{EC} = V_{EQ} - V_{CQ} = 0.7 - (-12.61) = 13.31\,V$
 \begin{flushleft}
 \boxed{Q(I_{CQ}, V_{ECQ}) = Q(1.91\,\text{mA}, 13.31\,\text{V})}
 \end{flushleft}
-\subsection*{b) Phân tích mạch tín hiệu nhỏ và tìm các hệ số khuếch đại.}
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.6]{image/Q_Point_C2a.png}
+\end{figure}
+\textbf{Nhận xét:} Điểm Q tính toán trùng khớp với điểm Q mô phỏng.
 
+\subsection*{b) Phân tích mạch tín hiệu nhỏ và tìm các hệ số khuếch đại.}
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.15]{image/sodotinhieunho_C2b.png}
+\end{figure}
 \begin{flushleft}
 Ta có: \\
 $R_{in} = R_E // r_e$ \\
 $R_{out} = R_C$
 \end{flushleft}
 
-\textbf{Phương trình tín hiệu nhỏ:}
 \begin{flushleft}
-$v_{out} = -\alpha i_e R_C$ \\[6pt]
-$i_e = \dfrac{v_{in}}{r_e}$ \\[6pt]
-$\Rightarrow v_{out} = -\alpha \dfrac{v_{in}}{r_e} R_C$
+$A_{v0} = \dfrac{i_c R_C}{i_b r_\pi} = \beta \dfrac{R_C}{r_\pi} = 501{,}93$ \\[8pt]
+$A_V = A_{v0} \dfrac{R_C}{R_C + R_L} = 218{,}23$ \\[8pt]
+$G_V = A_V \dfrac{R_i}{R_C + R_i} = 2{,}8$
 \end{flushleft}
-
-\textbf{Hệ số khuếch đại điện áp khi hở tải:}
-\begin{flushleft}
-$A_{V0} = \dfrac{v_{out}}{v_{in}} = -\dfrac{\alpha R_C}{r_e}$
-\end{flushleft}
-
-\textbf{Hệ số khuếch đại điện áp có tải:}
-\begin{flushleft}
-$A_V = A_{V0} \dfrac{R_L}{R_{out} + R_L}
-      = -\dfrac{\alpha R_C R_L}{r_e (R_C + R_L)}$
-\end{flushleft}
-
-\textbf{Độ lợi tổng từ nguồn:}
-\begin{flushleft}
-$G_V = \dfrac{v_{out}}{v_{sig}} 
-     = \dfrac{v_{out}}{v_{in}} \cdot \dfrac{v_{in}}{v_{sig}} 
-     = A_V \cdot \dfrac{R_{in}}{R_S + R_{in}}$
-\end{flushleft}
-
-\textbf{Suy ra:}
-\begin{flushleft}
-$G_V = \dfrac{\alpha R_C R_L R_{in}}
-            {r_e (R_C + R_L)(R_S + R_{in})}$
-\end{flushleft}
-
-\begin{flushleft}
-\boxed{G_V = \dfrac{\alpha R_C R_{in}}
-              {r_e (R_C + R_L)(R_S + R_{in})}}
-\end{flushleft}
-
 
 \subsection*{c) Lựa chọn tụ $C_1$, $C_2$ để mạch có $f_L = 100\,Hz$.}
 
@@ -96,7 +88,7 @@ $\Rightarrow C_1 = \dfrac{1}{2\pi f_{C1}(R_S + R_E)}
 
 \textbf{Tụ $C_2$:}
 \begin{flushleft}
-$f_{C2} = \dfrac{1}{2\pi C_2 (R_C // R_L)} = 100\,Hz$ \\[6pt]
-$\Rightarrow C_2 = \dfrac{1}{2\pi f_{C2}(R_C // R_L)} 
-= 563.16\,\mu F$
+$f_{C2} = \dfrac{1}{2\pi C_2 (R_C + R_L)} = 100\,Hz$ \\[6pt]
+$\Rightarrow C_2 = \dfrac{1}{2\pi f_{C2}(R_C + R_L)} 
+= 138.4\,nF$
 \end{flushleft}

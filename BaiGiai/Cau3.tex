@@ -1,4 +1,23 @@
 \section{CÂU 3}
+\begin{flushleft}
+Cho mạch khuếch đại tín hiệu như hình vẽ. Giả sử các tụ có giá trị rất lớn. 
+BJT có $\beta = 100$ và $V_A = \infty$. \\[6pt]
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.7]{image/De_C3.png}
+\end{figure}
+\textbf{a)} Tìm điểm hoạt động Q của BJT. \\[6pt]
+Đặt $v_s = V_m \sin(\omega t)$ vào mạch. Ngõ ra nối với tải $R_L = 1\,k\Omega$. \\[6pt]
+
+\textbf{b)} Tìm $A_{vo}$, $G_V$, $R_i$, $R_o$ của mạch. \\[6pt]
+
+\textbf{c)} Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ. \\[6pt]
+
+\textbf{d)} Lựa chọn các tụ $C_{C1}$, $C_{C2}$ để mạch có $f_L = 100\,\text{Hz}$.
+\end{flushleft}
+\begin{center}
+\textbf{Bài giải}
+\end{center}
 \subsection*{a) Xác định điểm làm việc Q của mạch.}
 \begin{flushleft}
 Xét mạch phân cực DC: \\
@@ -48,3 +67,71 @@ $V_{CE} \approx 10.45V$
 \begin{flushleft}
 $\Rightarrow Q( I_C = 15mA, \; V_{CE} = 10.45V )$
 \end{flushleft}
+
+\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.6]{image/Q_Point_C3a.png}
+\end{figure}
+\textbf{Nhận xét:} Điểm Q mô phỏng trên phần mềm gần đúng với tính toán trên lý thuyết.
+
+\textbf{b) Đặt $vs = VmSin(\omega t)$ (mV) vào mạch. Tìm AV, Avo, Gv, Ri, Ro của mạch.}\\
+\textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.2]{image/sodotinhieunho_C3b.png}
+\end{figure}
+
+\begin{flushleft}
+$R_{in} = R_1 \parallel R_2 \parallel (\beta + 1)(r_e + R_E) = 4{,}55\,k\Omega$ \\[4pt]
+Với $r_e = \dfrac{V_T}{I_E} = 1{,}733\,\Omega$ \\[4pt]
+$R_{out} = r_e \parallel R_E = 1{,}73\,\Omega$ \\[4pt]
+$A_{vo} = \dfrac{v_o}{v_i}\bigg|_{R_L \to \infty} 
+= \dfrac{v_i \cdot \dfrac{R_E}{R_E + r_e}}{v_i}
+= \dfrac{R_E}{R_E + r_e} \approx 1$ \\[4pt]
+$A_V = A_{vo} \dfrac{R_L}{R_L + R_{out}} \approx 0{,}99$ \\[4pt]
+$G_V = A_V \dfrac{R_{in}}{R_{in} + R_{sig}} = 0{,}815$
+\end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.6]{image/Gv_C3b.png}
+\end{figure}
+
+\textbf{c) Biên độ lớn nhất của $V_m$ để $v_{be}$ là tín hiệu nhỏ:}
+\begin{flushleft}
+$R_{sig} = 1\,k\Omega$ \\[4pt]
+$R_{in} = R_1 \parallel R_2 \parallel (\beta + 1)(r_e + R_E) = 4{,}55\,k\Omega$ \\[4pt]
+$v_{be} = v_s \dfrac{R_{in}}{R_{in} + R_{sig}} 
+= v_s \dfrac{4{,}55}{4{,}55 + 1}$ \\[4pt]
+$\Rightarrow v_{be} = 0{,}819\,v_s$ \\[4pt]
+Điều kiện tín hiệu nhỏ: $v_{be} \le 10\,mV$ \\[4pt]
+$\Rightarrow v_s \le \dfrac{10\,mV}{0{,}819} = 12{,}21\,mV$ \\[6pt]
+$\Rightarrow \quad v_{s,\text{max}} \approx 12{,}2\,mV$
+\end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Vm_C3c.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào với biên độ $V_m = 12.2 mV $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $13 mV$ thì ngõ ra bị xén dạng nhẹ.
+
+\textbf{d) Lựa chọn các tụ CC1, CC2 để mạch có fL=100Hz.}
+ 
+\textbf{Tại $C_1$:}
+\begin{flushleft}
+$R_{eqC_1} = R_S + R_{in} = 5{,}55\,k\Omega$ \\[6pt]
+$\Rightarrow C_{C_1} = \dfrac{1}{2\pi f_L (R_{eqC_1})} = 286{,}77\,nF$
+\end{flushleft}
+
+\textbf{Tại $C_2$:}
+\begin{flushleft}
+$R_{eqC_2} = R_L + R_{out} = 1k + 1{,}73 = 1001{,}73\,\Omega$ \\[6pt]
+$\Rightarrow C_{C_2} = \dfrac{1}{2\pi f_L R_{eqC_2}} = 1{,}59\,\mu F$
+\end{flushleft}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.6]{image/fl_C3d.png}
+\end{figure}
+\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
