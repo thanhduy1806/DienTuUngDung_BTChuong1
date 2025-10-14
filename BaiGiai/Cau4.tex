@@ -27,17 +27,22 @@ KVL: $-9 + V_{CE} + I_E\times 2k = 0$
 
 \begin{align*}
 V_{CE} &= 5.566 > V_{CE\,SAT} \Rightarrow \text{ở chế độ khuếch đại} \\
-Q(I_C, V_{CE}) &= (1.7\,\text{mA},\,5.566\,\text{V})
+\boxed{Q(I_C, V_{CE}) = (1.7\,\text{mA},\,5.566\,\text{V})}
 \end{align*}
 
 $V_T = 25\,\text{mV}$
 
 \begin{align*}
 g_m &= \frac{I_C}{V_T} = 0.068 \\
-r_{\pi} &= \frac{I_C}{V_T} = 0.068~\Omega
+r_{\pi} &= \frac{I_C}{V_T} = 1.47k~\Omega
 \end{align*}
 
 \textbf{b) Xét mạch tín hiệu nhỏ:}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/BAI4B.png}
+\end{figure}
 
 \begin{align*}
 R_{in} &= \frac{v_i}{i_i} \Big|_{v_o = 0} \\
@@ -46,13 +51,16 @@ R_{in} &= \frac{v_i}{i_i} \Big|_{v_o = 0} \\
 \end{align*}
 
 \begin{align*}
-R_{out} &= \frac{v_o}{i_o} \Big|_{i_i = 0} = 1.67~\text{k}\Omega
+R_{out} &= \frac{v_o}{i_o} \Big|_{i_i = 0} = (\text{Rth} \parallel R_E)= 1.67~\text{k}\Omega
 \end{align*}
 
-$V_{in} = V_{AB}$
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.2]{image/CAU4B_2.png}
+\end{figure}
 
 \begin{align*}
-I_A \cdot 10k &= i_b \cdot r_\pi \Rightarrow I_A = \frac{i_b \cdot r_\pi}{10k} \\
+I_1 \cdot 10k &= i_b \cdot r_\pi \Rightarrow I_1 = \frac{i_b \cdot r_\pi}{10k} \\
 V_{out} &= 1.67k \cdot (I_A + i_b + i_c) \\
 &= 1.67k \cdot \left( \frac{i_b \cdot r_\pi}{10k} + i_b + \beta i_b \right) \\
 &= 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) i_b \\
@@ -60,13 +68,18 @@ V_{out} &= 1.67k \cdot (I_A + i_b + i_c) \\
 \end{align*}
 
 \begin{align*}
-A_{vo} &= \frac{V_{out}}{V_{in}} = 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) \frac{1}{r_\pi} \\
-A_v &= A_{vo} \cdot \frac{R_L}{R_L + R_{out}} \\
-G_v &= A_v \cdot \frac{R_L}{R_L + R_{out}} \cdot \frac{R_{in}}{R_S + R_{in}}
+A_{vo} &= \frac{V_{out}}{V_{in}} = 1.67k \cdot \left( \frac{r_\pi}{10k} + 1 + \beta \right) \frac{1}{r_\pi} = 115 \\
+A_v &= A_{vo} \cdot \frac{R_L}{R_L + R_{out}} = 43\\
+G_v &= A_v \cdot \frac{R_{in}}{R_S + R_{in}} = 9.8\\
 \end{align*}
 
 \textbf{c) Khi bỏ tụ $C_B$:}
-
+Giải phân cực DC tương tự như khi có tụ\\
+Mô hình tương đương mạch tín hiệu nhỏ:\\
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/BAI4C.png}
+\end{figure}
 \begin{align*}
 R_{in} &= \frac{V_i}{i_i}\Big|_{v_o = 0} \\
 &= (R_B \parallel R_{TH}) \parallel \left( r_\pi + R_E(\beta + 1) \right) \\
@@ -75,21 +88,20 @@ R_{in} &= \frac{V_i}{i_i}\Big|_{v_o = 0} \\
 
 \begin{align*}
 R_{out} &= \frac{V_o}{i_o}\Big|_{i_i = 0} \\
-&= \frac{r_\pi}{\beta + 1} \parallel R_E \\
+&= (r_\pi\cdot(\beta + 1)) \parallel R_E \\
 &= 14.45~\Omega
 \end{align*}
 
 \begin{align*}
-A_{vo} &= \frac{R_E(\beta + 1)}{R_E(\beta + 1) + r_\pi} \\
-&= 0.992
+A_{vo} &= \frac{R_E(\beta + 1)}{R_E(\beta + 1) + r_\pi} = 0.992
 \end{align*}
 
 \begin{align*}
-A_v &= A_{vo} \cdot \frac{R_L}{R_{out} + R_L} \\
-&= 0.98
+A_v &= A_{vo} \cdot \frac{R_L}{R_{out} + R_L} = 0.98
 \end{align*}
 
 \begin{align*}
-G_v &= A_v \cdot \frac{R_{sig}}{R_{sig} + R_{in}} \\
-&= 0.63
-\end{align*}
+G_v &= A_v \cdot \frac{R_{sig}}{R_{sig} + R_{in}} = 0.63
+\end{align*} 
+\textbf{Nhận xét:}\\
+Tụ $C_B$ nối song song với $R_E$ làm cho trở kháng của mạch giảm, từ đó làm tăng hệ số khuếch đại điện áp và hệ số khuếch đại tổng thể của mạch. Ngoài ra, tụ $C_B$ còn giúp tách tín hiệu AC và DC, giữ cho điểm hoạt động Q không bị ảnh hưởng bởi tín hiệu AC. Về DC thì tụ hở mạch ngăn việc ảnh hưởng phân cực làm ổn định điểm làm việc, còn khi ở AC thì tụ sẽ ngắn mạch loại bỏ $R_E$ hồi tiếp âm để tăng độ khuếch đại điện áp.

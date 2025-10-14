@@ -143,36 +143,49 @@ r_{\pi2} &= \frac{\beta}{g_{m2}} = 1.25\,\text{k}\Omega
 
 Tầng 1:
 \begin{align*}
-R_{in1} &= R_{TH1} \parallel r_{\pi1} = \frac{10k \times 10k}{10k + 10k} = 3.3\,\text{k}\Omega \\
-R_{out1} &= R_{C1} = 3.38\,\text{k}\Omega \\
-A_{vo1} &= -g_{m1} R_{C1} = -79.6
+R_{in1} &= R_{TH1} \parallel r_{\pi1} = \frac{10k \times 5k}{10k + 5k} = 3.3\,\text{k}\Omega \\
+R_{out1} &= R_{C1} = 5\,\text{k}\Omega \\
+A_{vo1} &= -g_{m1} R_{C1} = -100
 \end{align*}
 
 Tầng 2:
 \begin{align*}
 R_{in2} &= R_{TH2} \parallel r_{\pi2} = 1.1\,\text{k}\Omega \\
-R_{out2} &= R_{C2} = 1\,\text{k}\Omega \\
-A_{vo2} &= -g_{m2} R_{C2} = -80
+R_{out2} &= R_{C2} = 0.5\,\text{k}\Omega \\
+A_{vo2} &= -g_{m2} R_{C2} = -40
 \end{align*}
+\boxed{A_{vo} = A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2}}{R_{in2} + R_{out1}} = 721.31} \\
 
-\begin{align*}
-A_{vo} &= A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2}}{R_{in2} + R_{out1}} = 137.3 \\
-A_{v} &= A_{vo1} \cdot A_{vo2} \cdot \frac{R_{in2} \parallel R_{out1}}{R_{in2} + R_{out1}} = 689.4 \\
-G_v &= A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 22
-\end{align*}
+\boxed{A_{v} = A_{vo} \cdot \frac{R_L}{R_L+ R_{out2}} = 480.87} \\
 
-Xét biên độ ngõ vào tầng 2:\\  
-Để ngõ ra nằm trong miền tuyến tính, chọn $v_{in}$ tầng 2 $\approx 10\,\text{mV}$.
-\begin{align*}
-v_{\text{ngõ ra}} &= 10\,\text{mV} \times 80 = 0.8\,\text{V} \quad (\text{thoả})
-\end{align*}
+\boxed{G_v = A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 15.36}\\
 
-Ngõ ra của $Q_1$ có biên độ:
-\begin{align*}
-v_{o1} = \frac{10\,\text{mV} \cdot (R_{in2} + R_{out1})}{A_{vT} \cdot R_{in2}} = -0.5\,\text{mV}
-\end{align*}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Gv_C10b.png}
+\end{figure}
+\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=14.16$
+gần đúng với $G_v=-15.36$ tính được do sai số trong quá trình tính toán.
 
-Biên độ của $v_{sig}$:
+
+c. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng
 \begin{align*}
-v_{sig} = -0.5 \cdot \frac{R_{in1} \parallel R_{in2}}{R_{sig}} = -0.6 \times 10^{-3}\,\text{mV}
+v_{be1} &= v_s \cdot \dfrac{R_{TH1} \parallel r_{\pi 1}}{R_{TH1} \parallel r_{\pi 1}+ R_s}\\
+v_{be1} &= 0.032 \cdot v_s
 \end{align*}
+Để Q1 thỏa tín hiệu nhỏ, $v_{be1} \le 10mV \rightarrow \boxed{v_s \le 0.31\,V}$\\
+
+Xét Q2:
+\begin{align*}
+v_{be2} &= -\beta \cdot i_{b1} \cdot (R_{C1} \parallel R_{TH2} \parallel r_{\pi 2})\\
+i_{b1}  &= \dfrac{v_s}{R_s} \cdot \dfrac{R_s \parallel R_{TH1}}{R_s \parallel R_{TH1} + r_{\pi 1} +}\\
+\rightarrow v_{be2} &= 0.58 \cdot v_s
+\end{align*}
+Để Q2 thỏa tín hiệu nhỏ, $|v_{be2}| \le 10mV \rightarrow \boxed{v_{s} \le 0.02\,V}$\\
+Vậy biên độ lớn nhất của $V_m$ để tín hiệu là nhỏ ở cả hai tầng là $\boxed{0.02\,V}$\\
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.4]{image/Vm_C10c.png}
+\end{figure}
+\textbf{Nhận xét:} Với ngõ vào $v_s = 0.022$V, áp tại ngõ vào $v_{be2}$ xấp xỉ bằng 10mV.
+Vậy giá trị $v_s$ gần đúng với giá trị đã tính.
