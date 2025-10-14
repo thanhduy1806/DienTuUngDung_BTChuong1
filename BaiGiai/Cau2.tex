@@ -67,15 +67,20 @@ $V_{EC} = V_{EQ} - V_{CQ} = 0.7 - (-12.61) = 13.31\,V$
 \end{figure}
 \begin{flushleft}
 Ta có: \\
-$R_{in} = R_E // r_e$ \\
-$R_{out} = R_C$
+$R_{in} = R_E // r_e = 0{,}013K$ \\
+$R_{out} = R_C = 6{,}5K$
 \end{flushleft}
 
 \begin{flushleft}
-$A_{v0} = \dfrac{i_c R_C}{i_b r_\pi} = \beta \dfrac{R_C}{r_\pi} = 501{,}93$ \\[8pt]
-$A_V = A_{v0} \dfrac{R_C}{R_C + R_L} = 218{,}23$ \\[8pt]
-$G_V = A_V \dfrac{R_i}{R_C + R_i} = 2{,}8$
+$A_{v0} = \dfrac{i_c R_C}{i_b r_\pi} = \beta \dfrac{R_C}{r_\pi} = -0{,}642$ \\[8pt]
+$A_V = A_{v0} \dfrac{R_C}{R_C + R_L} = -0{,}279$ \\[8pt]
+$G_V = A_V \dfrac{R_i}{R_C + R_i} = -3{,}58mA$
 \end{flushleft}
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.5]{image/Gv_C2b.png}
+\end{figure}
 
 \subsection*{c) Lựa chọn tụ $C_1$, $C_2$ để mạch có $f_L = 100\,Hz$.}
 
@@ -92,3 +97,9 @@ $f_{C2} = \dfrac{1}{2\pi C_2 (R_C + R_L)} = 100\,Hz$ \\[6pt]
 $\Rightarrow C_2 = \dfrac{1}{2\pi f_{C2}(R_C + R_L)} 
 = 138.4\,nF$
 \end{flushleft}
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[scale=0.5]{image/fl_C2c.png}
+\end{figure}
+\textbf{Nhận xét:} Với tần số cắt thấp $f_L = 100\,Hz$ mô phỏng chưa đúng với mong muốn.
