@@ -96,11 +96,11 @@ $V_{DS} = 16 - I_D (R_D + R_S) = 16 - 6.87\times10^{-5}(82k + 33k) = 8.09\,V$
 	\includegraphics[scale=0.5]{image/VTC_C1a_Hinh1.png}
 \end{figure}
 
-\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh1.png}
-\end{figure}
+% \textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh1.png}
+% \end{figure}
 
 \subsection*{b) Đặt $v_i = V_m \sin(\omega t)$ vào mạch. Tìm $A_v$, $A_{vo}$, $G_v$, $R_i$, $R_o$ của mạch.}
 \textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
@@ -117,12 +117,12 @@ $A_v = A_{vo} \cdot \dfrac{R_L}{R_L + R_{out}} = -15.17 \cdot \dfrac{470\times10
 $G_v = \dfrac{v_o}{v_{sig}} = A_v \cdot \dfrac{R_{in}}{R_{in} + R_{sig}} = -12.88$
 \end{flushleft}
 
-\textbf{Mô phỏng điểm độ lợi tại ngõ ra:}\\
-\textbf{Nhận xét: } Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v = -12.86$ gần đúng với $G_v = -12.88$ tính được.
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Gv_C1b_Hinh1.png}
-\end{figure}
+% \textbf{Mô phỏng điểm độ lợi tại ngõ ra:}\\
+% \textbf{Nhận xét: } Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v = -12.86$ gần đúng với $G_v = -12.88$ tính được.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Gv_C1b_Hinh1.png}
+% \end{figure}
 
 \subsection*{c) Tìm biên độ lớn nhất của $V_m$ để sóng ngõ ra không méo dạng.}
 
@@ -131,12 +131,12 @@ $v_{gs(max)} = 8.09 - 1.02 = 7.07\,V$ \\[6pt]
 $v_{gs(max)} = \dfrac{v_{ds(max)}}{|A_v|} = 0.547\,V$
 \end{flushleft}
 
-\textbf{Mô phỏng Vm Max tại ngõ ra:}\\
-\textbf{Nhận xét: } Với Channel A là ngõ vào với biên độ $V_m = 0.55 V $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $0.6 V$ thì ngõ ra bị méo dạng nhẹ.
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh1.png}
-\end{figure}
+% \textbf{Mô phỏng Vm Max tại ngõ ra:}\\
+% \textbf{Nhận xét: } Với Channel A là ngõ vào với biên độ $V_m = 0.55 V $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $0.6 V$ thì ngõ ra bị méo dạng nhẹ.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh1.png}
+% \end{figure}
 
 \subsection*{d) Lựa chọn các tụ $C_1$, $C_2$, $C_3$ để mạch có $f_L = 100\,Hz$}
 
@@ -158,11 +158,11 @@ $R_{C3eq} = R_S // \dfrac{1}{g_m} = 4.64k\Omega$ \\[6pt]
 $C_3 = \dfrac{1}{2\pi f_L R_{C3eq}} = 342.67\,nF$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/fL_C1c_Hinh1.png}
-\end{figure}
-\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/fL_C1c_Hinh1.png}
+% \end{figure}
+% \textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
 
 \textbf{Hình 2:} \\[6pt]
 \textbf{a) Vẽ VTC của mạch và tìm điểm hoạt động Q của fet.} \\[6pt]
@@ -212,17 +212,17 @@ $\Rightarrow V_{SD} = 6.87\,V$
 $Q(I_D, V_{SD}) = Q(0.328\,\text{mA},\,6.87\,\text{V})$
 \end{flushleft}
 
-\textbf{Mô phỏng VTC bằng phần mềm:}
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.5]{image/VTC_C1a_Hinh2.png}
-\end{figure}
+% \textbf{Mô phỏng VTC bằng phần mềm:}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.5]{image/VTC_C1a_Hinh2.png}
+% \end{figure}
 
-\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh2.png}
-\end{figure}
+% \textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Q_Point_C1a_Hinh2.png}
+% \end{figure}
 
 \textbf{b) Đặt $vs = VmSin(\omega t)$ (mV) vào mạch. Tìm AV, Avo, Gv, Ri, Ro của mạch.}
 \textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
@@ -254,10 +254,10 @@ $\Rightarrow v_s \le \dfrac{10\,mV}{0{,}99909} = 10{,}01\,mV$ \\[6pt]
 \textbf{Kết luận:} $v_{gs} \approx 0{,}999\,v_s \quad \Rightarrow \quad v_{s,\text{max}} \approx 10\,mV$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh2.png}
-\end{figure}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Vm_C1c_Hinh2.png}
+% \end{figure}
 
 \textbf{d) Tần số thấp cắt gây ra tại $C_1$:}
 \begin{flushleft}
@@ -276,9 +276,9 @@ $f_{C3} = \dfrac{1}{2\pi C_3 (R_S \parallel \dfrac{1}{g_m})} = 100\,Hz$ \\[4pt]
 $R_S \parallel \dfrac{1}{g_m} = 661{,}27\,\Omega \Rightarrow C_3 = 2{,}4\,\mu F$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/fL_C1c_Hinh2.png}
-\end{figure}
-\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/fL_C1c_Hinh2.png}
+% \end{figure}
+% \textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
 

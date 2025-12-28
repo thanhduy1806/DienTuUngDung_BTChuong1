@@ -2,7 +2,7 @@
 Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $V_{CC}$=9V. BJT Q1 và Q2 có hệ số $\beta$ = 100. Các hệ số $V_A$ = $\infty$.
 \begin{figure}[H]
 	\centering
-	\includegraphics[scale=0.5]{image/De_C10.png}
+	\includegraphics[scale=0.4]{image/De_C10.png}
 \end{figure}
 
 a. Thiết kế mạch để có $Q_1$ (0.5\,mA; 6\,V); $Q_2$ (2\,mA; 6\,V).\\  
@@ -127,12 +127,6 @@ R_2 &= 14.75\,\text{k}\Omega
 }
 \]
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.45]{image/Diem_Q_C10.png}
-\end{figure}
-\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 xấp xỉ thỏa yêu cầu đề bài.\\
-
 \textbf{b) Tính toán thông số:}
 \begin{align*}
 g_{m1} &= \frac{I_{C1} (\text{mA})}{V_T (\text{mV})} = 0.02 \\
@@ -160,12 +154,6 @@ A_{vo2} &= -g_{m2} R_{C2} = -40
 
 \boxed{G_v = A_v \cdot \frac{R_{in1}}{R_{in1} + R_{sig}} = 15.36}\\
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Gv_C10b.png}
-\end{figure}
-\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=14.16$
-gần đúng với $G_v=-15.36$ tính được do sai số trong quá trình tính toán.
 
 
 c. Tìm biên độ lớn nhất của $V_m$ để $v_s$ là tín hiệu nhỏ ở cả hai tầng
@@ -183,9 +171,3 @@ i_{b1}  &= \dfrac{v_s}{R_s} \cdot \dfrac{R_s \parallel R_{TH1}}{R_s \parallel R_
 \end{align*}
 Để Q2 thỏa tín hiệu nhỏ, $|v_{be2}| \le 10mV \rightarrow \boxed{v_{s} \le 0.02\,V}$\\
 Vậy biên độ lớn nhất của $V_m$ để tín hiệu là nhỏ ở cả hai tầng là $\boxed{0.02\,V}$\\
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Vm_C10c.png}
-\end{figure}
-\textbf{Nhận xét:} Với ngõ vào $v_s = 0.022$V, áp tại ngõ vào $v_{be2}$ xấp xỉ bằng 10mV.
-Vậy giá trị $v_s$ gần đúng với giá trị đã tính.

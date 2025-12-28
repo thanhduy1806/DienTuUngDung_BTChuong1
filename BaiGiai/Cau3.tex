@@ -4,7 +4,7 @@ Cho mạch khuếch đại tín hiệu như hình vẽ. Giả sử các tụ có
 BJT có $\beta = 100$ và $V_A = \infty$. \\[6pt]
 \begin{figure}[H]
       \centering
-      \includegraphics[scale=0.7]{image/De_C3.png}
+      \includegraphics[scale=0.5]{image/De_C3.png}
 \end{figure}
 \textbf{a)} Tìm điểm hoạt động Q của BJT. \\[6pt]
 Đặt $v_s = V_m \sin(\omega t)$ vào mạch. Ngõ ra nối với tải $R_L = 1\,k\Omega$. \\[6pt]
@@ -68,18 +68,18 @@ $V_{CE} \approx 10.45V$
 $\Rightarrow Q( I_C = 15mA, \; V_{CE} = 10.45V )$
 \end{flushleft}
 
-\textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.6]{image/Q_Point_C3a.png}
-\end{figure}
-\textbf{Nhận xét:} Điểm Q mô phỏng trên phần mềm gần đúng với tính toán trên lý thuyết.
+% \textbf{Mô phỏng điểm Q trong mạch phân cực DC bằng phần mềm:}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.6]{image/Q_Point_C3a.png}
+% \end{figure}
+% \textbf{Nhận xét:} Điểm Q mô phỏng trên phần mềm gần đúng với tính toán trên lý thuyết.
 
 \textbf{b) Đặt $vs = VmSin(\omega t)$ (mV) vào mạch. Tìm AV, Avo, Gv, Ri, Ro của mạch.}\\
 \textbf{Sơ đồ tương đương tín hiệu nhỏ AC:}
 \begin{figure}[H]
 	\centering
-	\includegraphics[scale=0.2]{image/sodotinhieunho_C3b.png}
+	\includegraphics[scale=0.15]{image/sodotinhieunho_C3b.png}
 \end{figure}
 
 \begin{flushleft}
@@ -93,10 +93,10 @@ $A_V = A_{vo} \dfrac{R_L}{R_L + R_{out}} \approx 0{,}99$ \\[4pt]
 $G_V = A_V \dfrac{R_{in}}{R_{in} + R_{sig}} = 0{,}815$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.6]{image/Gv_C3b.png}
-\end{figure}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.6]{image/Gv_C3b.png}
+% \end{figure}
 
 \textbf{c) Biên độ lớn nhất của $V_m$ để $v_{be}$ là tín hiệu nhỏ:}
 \begin{flushleft}
@@ -110,11 +110,11 @@ $\Rightarrow v_s \le \dfrac{10\,mV}{0{,}819} = 12{,}21\,mV$ \\[6pt]
 $\Rightarrow \quad v_{s,\text{max}} \approx 12{,}2\,mV$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Vm_C3c.png}
-\end{figure}
-\textbf{Nhận xét:} Với Channel A là ngõ vào với biên độ $V_m = 12.2 mV $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $13 mV$ thì ngõ ra bị xén dạng nhẹ.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.4]{image/Vm_C3c.png}
+% \end{figure}
+% \textbf{Nhận xét:} Với Channel A là ngõ vào với biên độ $V_m = 12.2 mV $ thì ngõ ra vẫn không bị méo dạng. Khi tăng biên độ $V_m$ lên $13 mV$ thì ngõ ra bị xén dạng nhẹ.
 
 \textbf{d) Lựa chọn các tụ CC1, CC2 để mạch có fL=100Hz.}
  
@@ -130,8 +130,8 @@ $R_{eqC_2} = R_L + R_{out} = 1k + 1{,}73 = 1001{,}73\,\Omega$ \\[6pt]
 $\Rightarrow C_{C_2} = \dfrac{1}{2\pi f_L R_{eqC_2}} = 1{,}59\,\mu F$
 \end{flushleft}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.6]{image/fl_C3d.png}
-\end{figure}
-\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[scale=0.6]{image/fl_C3d.png}
+% \end{figure}
+% \textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.

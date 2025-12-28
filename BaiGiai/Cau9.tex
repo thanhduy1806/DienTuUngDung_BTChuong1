@@ -2,7 +2,7 @@
 Cho mạch khuếch đại tín hiệu như hình vẽ. Mạch có $V_{CC}$=9V. BJT Q1 và Q2 có hệ số $\beta$ = 100 . Các hệ số $V_A$ = $\infty$.
 \begin{figure}[H]
 	\centering
-	\includegraphics[scale=0.6]{image/De_C9.png}
+	\includegraphics[scale=0.5]{image/De_C9.png}
 \end{figure}
 
 a. Thiết kế mạch để có $Q_1$ (0.5\,mA; 3\,V); $Q_2$ (2\,mA; 6\,V).\\  
@@ -55,12 +55,6 @@ Có: $\vcenter{
 $}
 }$
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.45]{image/Diem_Q_C9.png}
-\end{figure}
-\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 thỏa yêu cầu đề bài.
-
 %Chèn hình tín hiệu nhỏ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -100,12 +94,6 @@ A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2
 với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1} + (\beta + 1) R_{E1}) = 12.79\,\text{k}\Omega}\\\\
 \boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}\\
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Gv_C9b.png}
-\end{figure}
-\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=-0.7$ đúng với $G_v=-0.7$ tính được.
-
 
 c. Xét Q1: 
 \begin{align}
@@ -126,13 +114,6 @@ i_{b1}  &= \dfrac{v_s}{R_s} \cdot \dfrac{R_s \parallel R_{th}}{R_s \parallel R_{
 Từ (3), (4) $\rightarrow v_{be2} = -6.52 \cdot 10^{-3} \cdot v_s$\\
 Để Q2 thỏa tín hiệu nhỏ, $|v_{be2}| \le 10mV \rightarrow \boxed{v_{s} \le 1.53\,V}$\\
 Vậy biên độ lớn nhất của $V_m$ để tín hiệu là nhỏ ở cả hai tầng là $\boxed{1.53\,V}$\\
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.45]{image/Vm_C9c.png}
-\end{figure}
-\textbf{Nhận xét:} Với $V_m$ = 1.8V, có thể thấy mạch bị xén. Chọn $V_m$ = 1.8V để có thể thấy rõ được mạch bị xén, 
-nếu gần với 1.53V sẽ khó nhận ra mạch bị xén. 
 
 %Chèn hình mô phỏng vào
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -167,11 +148,3 @@ A_{vo_2} &= \frac{v_{o_2}}{v_{o_1}} = \frac{v_{o_2}}{i_{b_2}} \cdot \frac{i_{b_2
 với \boxed{R_{in1} = R_{th} \parallel (r_{\pi 1}) = 3.68\,\text{k}\Omega}\\\\
 \boxed{R_o = R_{E2} \parallel \dfrac{r_{\pi 2} + R_{C1}}{\beta +1} = 112.55\Omega}\\
 
-%Chèn hình mô phỏng Gv
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Gv_C9d.png}
-\end{figure}
-\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=-6.3$ gần đúng với $G_v=-6.6$ tính được.

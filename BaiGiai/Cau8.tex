@@ -9,7 +9,7 @@ d.	Lựa chọn các tụ $C_C$, $C_{S_2}$ để mạch có $f_L$=100Hz.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[scale=0.5]{image/De_C8.png}
+	\includegraphics[scale=0.3]{image/De_C8.png}
 \end{figure}
 
 \begin{center}
@@ -69,12 +69,6 @@ $
 &\rightarrow \fbox{$R_{D2} = 2.4\,\text{k}\Omega$}
 \end{align*}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.45]{image/Diem_Q_C8.png}
-\end{figure}
-\textbf{Nhận xét:} Với các điện trở tính được, mô phỏng Q1, Q2 thỏa yêu cầu đề bài.
-
 b. Xét $M_1$: \\
 $g_{m1} = K_n(V_{GS1} - V_{TN1}) = 0.2 \cdot (2 - 0.6) = 0.28~mA/V$\\
 Có: $A_{vo_1} = \dfrac{vo_1}{v_{i}} = -g_{m1}R_{D1} = -3.36$\\
@@ -88,19 +82,8 @@ Do $R_s = 0 \rightarrow \boxed{A_v = G_v = 2.37}$\\
 \boxed{R_i = 400\,\text{k}\Omega}\\
 \boxed{R_o = R_{D2} = 2.4\,\text{k}\Omega}\\
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/Gv_C8b.png}
-\end{figure}
-\textbf{Nhận xét:} Với Channel A là ngõ vào, Channel B là ngõ ra có thể thấy $G_v=2.39$ đúng với $G_v=2.37$ tính được.
 
 c. Có: $v_s = 2sin(\omega t) \text{ mV} \rightarrow v_o = 4.74sin(\omega t) \text{ mV}$
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.9]{image/vo_C8c.png}
-\end{figure}
-\textbf{Nhận xét:} $v_o$ xấp xỉ với $v_o$ tính được.
 
 d. Tần số cắt thấp gây bởi tụ $C_C$: $f_{C_C} = \dfrac{1}{2 \pi C_C R_i} =100 \text{ Hz} \rightarrow$
 \boxed{C_C = \dfrac{1}{2 \pi \cdot 100 \cdot 400k} = 4nF}\\
@@ -114,8 +97,3 @@ Tần số cắt thấp gây bởi tụ $C_{s2}$: $f_{C_{s2}} = \dfrac{1}{2 \pi 
 Tần số cắt thấp gây bởi tụ $C_{d2}$: $f_{C_{d2}} = \dfrac{1}{2 \pi C_{d2} (R_{d2} \parallel R_L)} = 100 \text{ Hz} \rightarrow$
 \boxed{C_{s1} = 2.25uF}\\
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.4]{image/fL_C8.png}
-\end{figure}
-\textbf{Nhận xét:} Tần số cắt thấp đo được trong mô phỏng xấp xỉ 100Hz đúng với yêu cầu.
